@@ -6,8 +6,10 @@ import type { CaseRecord, LedgerEntry } from "./types";
  * The ledger is append-only: entries are pushed, never edited or deleted.
  */
 
-const url = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
-const token = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
+// Vercel's storage integrations name these with a configurable prefix; accept any of them.
+const envEnding = (suffix: string) => Object.entries(process.env).find(([k, v]) => k.endsWith(suffix) && v)?.[1];
+const url = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL || envEnding("_REST_API_URL");
+const token = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN || envEnding("_REST_API_TOKEN");
 const redis = url && token ? new Redis({ url, token }) : null;
 // Every key is namespaced so the database can be shared with other projects safely.
 const K = (k: string) => `sahkah:${k}`;
