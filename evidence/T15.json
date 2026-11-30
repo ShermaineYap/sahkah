@@ -1,0 +1,111 @@
+{
+  "test": {
+    "id": "T15",
+    "kind": "failure",
+    "what": "One-letter different given name (Shi Ming vs Shi Min)",
+    "expect": "NEEDS_HUMAN",
+    "claim": {
+      "name": "Shermaine Yap Shi Ming",
+      "title": "Data Analysis with Python: From Raw Data to Insights",
+      "url": "https://www.coursera.org/account/accomplishments/verify/A9PNZ0BQMU3X"
+    }
+  },
+  "response": {
+    "id": "c_mx346pbe3qd1e",
+    "createdAt": "2026-11-30T10:17:36.938Z",
+    "claim": {
+      "name": "Shermaine Yap Shi Ming",
+      "title": "Data Analysis with Python: From Raw Data to Insights",
+      "url": "https://www.coursera.org/account/accomplishments/verify/A9PNZ0BQMU3X"
+    },
+    "inputFlags": [],
+    "route": {
+      "decision": "D1_route",
+      "kind": "rules",
+      "ok": true,
+      "issuer": "coursera",
+      "code": "A9PNZ0BQMU3X",
+      "urlType": "course",
+      "fetchUrl": "https://www.coursera.org/account/accomplishments/verify/A9PNZ0BQMU3X",
+      "reason": "Coursera course verification link, code A9PNZ0BQMU3X."
+    },
+    "snapshot": {
+      "fetchedAt": "2026-11-30T10:17:35.173Z",
+      "finalUrl": "https://www.coursera.org/account/accomplishments/verify/A9PNZ0BQMU3X",
+      "httpStatus": 200,
+      "sha256": "933745e580bb97a400efda725ee3db78d436cf1080d475c4e138ce1b68c03714",
+      "bytes": 436264,
+      "ms": 908
+    },
+    "extraction": {
+      "decision": "D2_extract",
+      "kind": "rules",
+      "found": true,
+      "holderName": "Shermaine Shi Min Yap",
+      "title": "Data Analysis with Python: From Raw Data to Insights",
+      "credentialType": "course",
+      "issuedAt": "2026-11-24",
+      "issuerOrg": "Coursera",
+      "reason": "Holder, title and date read from Coursera's own page data.",
+      "evidence": [
+        "signatureTrackProfile: firstName=\"Shermaine\" middleName=\"Shi Min\" lastName=\"Yap\"",
+        "vcMembership: certificateCode=\"A9PNZ0BQMU3X\" grantedAt=1795539724499",
+        "course: name=\"Data Analysis with Python: From Raw Data to Insights\" slug=\"data-analysis-with-python\""
+      ]
+    },
+    "name": {
+      "decision": "D3_name",
+      "kind": "structured_model",
+      "claimedTokens": [
+        "shermaine",
+        "yap",
+        "shi",
+        "ming"
+      ],
+      "pageTokens": [
+        "shermaine",
+        "shi",
+        "min",
+        "yap"
+      ],
+      "score": 0.75,
+      "reason": "matched [shermaine, yap, shi]; claimed but not on page [ming]; on page but not claimed [min]"
+    },
+    "title": {
+      "decision": "D4_title",
+      "typeConflict": false,
+      "kind": "llm",
+      "same": true,
+      "confidence": 1,
+      "reason": "The claimed title matches the on-page title exactly.",
+      "model": "gemini:gemini-3.1-flash-lite"
+    },
+    "final": {
+      "decision": "D5_verdict",
+      "kind": "rules",
+      "verdict": "NEEDS_HUMAN",
+      "rule": "R9 below-auto-threshold",
+      "reason": "Probably the same, but not certain enough to act alone (name 0.75, title confidence 1). matched [shermaine, yap, shi]; claimed but not on page [ming]; on page but not claimed [min]."
+    },
+    "status": "NEEDS_HUMAN",
+    "decidedBy": "agent",
+    "history": [
+      {
+        "at": "2026-11-30T10:17:36.938Z",
+        "status": "NEEDS_HUMAN",
+        "by": "agent",
+        "note": "R9 below-auto-threshold: Probably the same, but not certain enough to act alone (name 0.75, title confidence 1). matched [shermaine, yap, shi]; claimed but not on page [ming]; on page but not claimed [min].",
+        "ledgerId": "l_mx346pbetxsw7"
+      }
+    ],
+    "timings": {
+      "d1": 0,
+      "fetch": 908,
+      "d2": 2,
+      "d3": 0,
+      "d4": 1762,
+      "total": 2672
+    },
+    "pipelineVersion": "1.1.0"
+  }
+}

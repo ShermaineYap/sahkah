@@ -1,0 +1,111 @@
+{
+  "test": {
+    "id": "T07",
+    "kind": "failure",
+    "what": "Single course link claimed as the whole professional certificate",
+    "expect": "NEEDS_HUMAN",
+    "claim": {
+      "name": "Shermaine Yap Shi Min",
+      "title": "IBM Data Analyst Professional Certificate",
+      "url": "https://www.coursera.org/account/accomplishments/verify/Y8E4KW5XHMW8"
+    }
+  },
+  "response": {
+    "id": "c_mx346g8318i2g",
+    "createdAt": "2026-11-30T10:17:25.155Z",
+    "claim": {
+      "name": "Shermaine Yap Shi Min",
+      "title": "IBM Data Analyst Professional Certificate",
+      "url": "https://www.coursera.org/account/accomplishments/verify/Y8E4KW5XHMW8"
+    },
+    "inputFlags": [],
+    "route": {
+      "decision": "D1_route",
+      "kind": "rules",
+      "ok": true,
+      "issuer": "coursera",
+      "code": "Y8E4KW5XHMW8",
+      "urlType": "course",
+      "fetchUrl": "https://www.coursera.org/account/accomplishments/verify/Y8E4KW5XHMW8",
+      "reason": "Coursera course verification link, code Y8E4KW5XHMW8."
+    },
+    "snapshot": {
+      "fetchedAt": "2026-11-30T10:17:20.613Z",
+      "finalUrl": "https://www.coursera.org/account/accomplishments/verify/Y8E4KW5XHMW8",
+      "httpStatus": 200,
+      "sha256": "e39d7a846054ced7738a25dab44114588c952e5a91db72d5051ac0152d53ab21",
+      "bytes": 436037,
+      "ms": 300
+    },
+    "extraction": {
+      "decision": "D2_extract",
+      "kind": "rules",
+      "found": true,
+      "holderName": "Shermaine Shi Min Yap",
+      "title": "IBM Data Analyst Capstone Project",
+      "credentialType": "course",
+      "issuedAt": "2026-11-27",
+      "issuerOrg": "Coursera",
+      "reason": "Holder, title and date read from Coursera's own page data.",
+      "evidence": [
+        "signatureTrackProfile: firstName=\"Shermaine\" middleName=\"Shi Min\" lastName=\"Yap\"",
+        "vcMembership: certificateCode=\"Y8E4KW5XHMW8\" grantedAt=1795770004860",
+        "course: name=\"IBM Data Analyst Capstone Project\" slug=\"ibm-data-analyst-capstone-project\""
+      ]
+    },
+    "name": {
+      "decision": "D3_name",
+      "kind": "structured_model",
+      "claimedTokens": [
+        "shermaine",
+        "yap",
+        "shi",
+        "min"
+      ],
+      "pageTokens": [
+        "shermaine",
+        "shi",
+        "min",
+        "yap"
+      ],
+      "score": 1,
+      "reason": "matched [shermaine, yap, shi, min]"
+    },
+    "title": {
+      "decision": "D4_title",
+      "typeConflict": false,
+      "kind": "llm",
+      "same": false,
+      "confidence": 0.9,
+      "reason": "The claimed credential is a professional certificate program, while the on-page title refers to a single course within that program.",
+      "model": "gemini:gemini-3.1-flash-lite"
+    },
+    "final": {
+      "decision": "D5_verdict",
+      "kind": "rules",
+      "verdict": "NEEDS_HUMAN",
+      "rule": "R8 title-mismatch",
+      "reason": "Title does not match the issuer's record: The claimed credential is a professional certificate program, while the on-page title refers to a single course within that program."
+    },
+    "status": "NEEDS_HUMAN",
+    "decidedBy": "agent",
+    "history": [
+      {
+        "at": "2026-11-30T10:17:25.155Z",
+        "status": "NEEDS_HUMAN",
+        "by": "agent",
+        "note": "R8 title-mismatch: Title does not match the issuer's record: The claimed credential is a professional certificate program, while the on-page title refers to a single course within that program.",
+        "ledgerId": "l_mx346g83m0l0b"
+      }
+    ],
+    "timings": {
+      "d1": 1,
+      "fetch": 300,
+      "d2": 3,
+      "d3": 1,
+      "d4": 4537,
+      "total": 4842
+    },
+    "pipelineVersion": "1.1.0"
+  }
+}

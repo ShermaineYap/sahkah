@@ -1,0 +1,110 @@
+{
+  "test": {
+    "id": "T05",
+    "kind": "failure",
+    "what": "Someone else's name on a real certificate link",
+    "expect": "NEEDS_HUMAN",
+    "claim": {
+      "name": "Nur Aisyah binti Ahmad",
+      "title": "Python for Data Science & AI: Hands-On Development",
+      "url": "https://www.coursera.org/account/accomplishments/verify/5GW41W2PISM0"
+    }
+  },
+  "response": {
+    "id": "c_mx346ahat1eo5",
+    "createdAt": "2026-11-30T10:17:17.710Z",
+    "claim": {
+      "name": "Nur Aisyah binti Ahmad",
+      "title": "Python for Data Science & AI: Hands-On Development",
+      "url": "https://www.coursera.org/account/accomplishments/verify/5GW41W2PISM0"
+    },
+    "inputFlags": [],
+    "route": {
+      "decision": "D1_route",
+      "kind": "rules",
+      "ok": true,
+      "issuer": "coursera",
+      "code": "5GW41W2PISM0",
+      "urlType": "course",
+      "fetchUrl": "https://www.coursera.org/account/accomplishments/verify/5GW41W2PISM0",
+      "reason": "Coursera course verification link, code 5GW41W2PISM0."
+    },
+    "snapshot": {
+      "fetchedAt": "2026-11-30T10:17:16.896Z",
+      "finalUrl": "https://www.coursera.org/account/accomplishments/verify/5GW41W2PISM0",
+      "httpStatus": 200,
+      "sha256": "2cb90dbbd59c4f3b7a9553f9e186b9ebad6fd4a92bb147a40636da263a2454d5",
+      "bytes": 434838,
+      "ms": 844
+    },
+    "extraction": {
+      "decision": "D2_extract",
+      "kind": "rules",
+      "found": true,
+      "holderName": "Shermaine Shi Min Yap",
+      "title": "Python for Data Science & AI: Hands-On Development",
+      "credentialType": "course",
+      "issuedAt": "2026-11-23",
+      "issuerOrg": "Coursera",
+      "reason": "Holder, title and date read from Coursera's own page data.",
+      "evidence": [
+        "signatureTrackProfile: firstName=\"Shermaine\" middleName=\"Shi Min\" lastName=\"Yap\"",
+        "vcMembership: certificateCode=\"5GW41W2PISM0\" grantedAt=1795423612747",
+        "course: name=\"Python for Data Science & AI: Hands-On Development\" slug=\"python-for-applied-data-science-ai\""
+      ]
+    },
+    "name": {
+      "decision": "D3_name",
+      "kind": "structured_model",
+      "claimedTokens": [
+        "nur",
+        "aisyah",
+        "ahmad"
+      ],
+      "pageTokens": [
+        "shermaine",
+        "shi",
+        "min",
+        "yap"
+      ],
+      "score": 0,
+      "reason": "matched [none]; claimed but not on page [nur, aisyah, ahmad]; on page but not claimed [shermaine, shi, min, yap]"
+    },
+    "title": {
+      "decision": "D4_title",
+      "typeConflict": false,
+      "kind": "llm",
+      "same": true,
+      "confidence": 1,
+      "reason": "The claimed title and the official page title are an exact match.",
+      "model": "gemini:gemini-3.5-flash-lite"
+    },
+    "final": {
+      "decision": "D5_verdict",
+      "kind": "rules",
+      "verdict": "NEEDS_HUMAN",
+      "rule": "R7 name-likely-mismatch",
+      "reason": "Likely mismatch: name score 0 < 0.7. matched [none]; claimed but not on page [nur, aisyah, ahmad]; on page but not claimed [shermaine, shi, min, yap]."
+    },
+    "status": "NEEDS_HUMAN",
+    "decidedBy": "agent",
+    "history": [
+      {
+        "at": "2026-11-30T10:17:17.710Z",
+        "status": "NEEDS_HUMAN",
+        "by": "agent",
+        "note": "R7 name-likely-mismatch: Likely mismatch: name score 0 < 0.7. matched [none]; claimed but not on page [nur, aisyah, ahmad]; on page but not claimed [shermaine, shi, min, yap].",
+        "ledgerId": "l_mx346ahaqotqv"
+      }
+    ],
+    "timings": {
+      "d1": 0,
+      "fetch": 844,
+      "d2": 1,
+      "d3": 0,
+      "d4": 812,
+      "total": 1657
+    },
+    "pipelineVersion": "1.1.0"
+  }
+}

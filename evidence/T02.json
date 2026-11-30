@@ -1,0 +1,111 @@
+{
+  "test": {
+    "id": "T02",
+    "kind": "happy",
+    "what": "Course certificate, name written family-name-first",
+    "expect": "VERIFIED",
+    "claim": {
+      "name": "Yap Shi Min Shermaine",
+      "title": "Databases and SQL for Data Science with Python",
+      "url": "https://www.coursera.org/account/accomplishments/verify/W3DPU9HTM76H"
+    }
+  },
+  "response": {
+    "id": "c_mx3466qnri2gq",
+    "createdAt": "2026-11-30T10:17:12.863Z",
+    "claim": {
+      "name": "Yap Shi Min Shermaine",
+      "title": "Databases and SQL for Data Science with Python",
+      "url": "https://www.coursera.org/account/accomplishments/verify/W3DPU9HTM76H"
+    },
+    "inputFlags": [],
+    "route": {
+      "decision": "D1_route",
+      "kind": "rules",
+      "ok": true,
+      "issuer": "coursera",
+      "code": "W3DPU9HTM76H",
+      "urlType": "course",
+      "fetchUrl": "https://www.coursera.org/account/accomplishments/verify/W3DPU9HTM76H",
+      "reason": "Coursera course verification link, code W3DPU9HTM76H."
+    },
+    "snapshot": {
+      "fetchedAt": "2026-11-30T10:17:11.825Z",
+      "finalUrl": "https://www.coursera.org/account/accomplishments/verify/W3DPU9HTM76H",
+      "httpStatus": 200,
+      "sha256": "52c46aa1e2300aaa7db4271c149d31503c20f66f81501f74dc757e0fb5e26676",
+      "bytes": 435913,
+      "ms": 554
+    },
+    "extraction": {
+      "decision": "D2_extract",
+      "kind": "rules",
+      "found": true,
+      "holderName": "Shermaine Shi Min Yap",
+      "title": "Databases and SQL for Data Science with Python",
+      "credentialType": "course",
+      "issuedAt": "2026-11-24",
+      "issuerOrg": "Coursera",
+      "reason": "Holder, title and date read from Coursera's own page data.",
+      "evidence": [
+        "signatureTrackProfile: firstName=\"Shermaine\" middleName=\"Shi Min\" lastName=\"Yap\"",
+        "vcMembership: certificateCode=\"W3DPU9HTM76H\" grantedAt=1795531983050",
+        "course: name=\"Databases and SQL for Data Science with Python\" slug=\"sql-data-science\""
+      ]
+    },
+    "name": {
+      "decision": "D3_name",
+      "kind": "structured_model",
+      "claimedTokens": [
+        "yap",
+        "shi",
+        "min",
+        "shermaine"
+      ],
+      "pageTokens": [
+        "shermaine",
+        "shi",
+        "min",
+        "yap"
+      ],
+      "score": 1,
+      "reason": "matched [yap, shi, min, shermaine]"
+    },
+    "title": {
+      "decision": "D4_title",
+      "typeConflict": false,
+      "kind": "llm",
+      "same": true,
+      "confidence": 1,
+      "reason": "The claimed title and the official page title match exactly.",
+      "model": "gemini:gemini-3.5-flash-lite"
+    },
+    "final": {
+      "decision": "D5_verdict",
+      "kind": "rules",
+      "verdict": "VERIFIED",
+      "rule": "R10 auto-verify",
+      "reason": "Name score 1 \u2265 0.92 and title confirmed (confidence 1)."
+    },
+    "status": "VERIFIED",
+    "decidedBy": "agent",
+    "history": [
+      {
+        "at": "2026-11-30T10:17:12.863Z",
+        "status": "VERIFIED",
+        "by": "agent",
+        "note": "R10 auto-verify: Name score 1 \u2265 0.92 and title confirmed (confidence 1).",
+        "ledgerId": "l_mx3466qn58xlm"
+      }
+    ],
+    "timings": {
+      "d1": 1,
+      "fetch": 554,
+      "d2": 3,
+      "d3": 0,
+      "d4": 1033,
+      "total": 1591
+    },
+    "pipelineVersion": "1.1.0"
+  }
+}

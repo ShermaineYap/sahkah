@@ -1,0 +1,105 @@
+{
+  "test": {
+    "id": "T12",
+    "kind": "happy",
+    "what": "Public Credly badge, exact claim",
+    "expect": "VERIFIED",
+    "claim": {
+      "name": "Ivan Santos",
+      "title": "GIAC Public Cloud Security (GPCS)",
+      "url": "https://www.credly.com/badges/3724df22-c80d-4bcc-9eca-978d34bf11ee"
+    }
+  },
+  "response": {
+    "id": "c_mx346lqnkwrbq",
+    "createdAt": "2026-11-30T10:17:32.303Z",
+    "claim": {
+      "name": "Ivan Santos",
+      "title": "GIAC Public Cloud Security (GPCS)",
+      "url": "https://www.credly.com/badges/3724df22-c80d-4bcc-9eca-978d34bf11ee"
+    },
+    "inputFlags": [],
+    "route": {
+      "decision": "D1_route",
+      "kind": "rules",
+      "ok": true,
+      "issuer": "credly",
+      "code": "3724df22-c80d-4bcc-9eca-978d34bf11ee",
+      "urlType": "badge",
+      "fetchUrl": "https://www.credly.com/badges/3724df22-c80d-4bcc-9eca-978d34bf11ee",
+      "reason": "Credly badge 3724df22-c80d-4bcc-9eca-978d34bf11ee."
+    },
+    "snapshot": {
+      "fetchedAt": "2026-11-30T10:17:27.356Z",
+      "finalUrl": "https://www.credly.com/badges/38570bcf-3a83-4503-8d22-3c76b7697c9f",
+      "httpStatus": 200,
+      "sha256": "4fcedc09f39e9110fce190a280c8ee3648801711c396a5aa8aeb2a034a5c6e95",
+      "bytes": 43678,
+      "ms": 185
+    },
+    "extraction": {
+      "decision": "D2_extract",
+      "kind": "rules",
+      "found": true,
+      "holderName": "Ivan Santos",
+      "title": "GIAC Public Cloud Security (GPCS)",
+      "credentialType": "badge",
+      "expired": false,
+      "issuerOrg": "Global Information Assurance Certification (GIAC)",
+      "reason": "Holder, badge and issuing organisation read from Credly's page.",
+      "evidence": [
+        "og:title=\"GIAC Public Cloud Security (GPCS) was issued by Global Information Assurance Certification (GIAC) to Ivan Santos.\""
+      ]
+    },
+    "name": {
+      "decision": "D3_name",
+      "kind": "structured_model",
+      "claimedTokens": [
+        "ivan",
+        "santos"
+      ],
+      "pageTokens": [
+        "ivan",
+        "santos"
+      ],
+      "score": 1,
+      "reason": "matched [ivan, santos]"
+    },
+    "title": {
+      "decision": "D4_title",
+      "typeConflict": false,
+      "kind": "llm",
+      "same": true,
+      "confidence": 1,
+      "reason": "The claimed title and the on-page title are identical.",
+      "model": "gemini:gemini-3.1-flash-lite"
+    },
+    "final": {
+      "decision": "D5_verdict",
+      "kind": "rules",
+      "verdict": "VERIFIED",
+      "rule": "R10 auto-verify",
+      "reason": "Name score 1 \u2265 0.92 and title confirmed (confidence 1)."
+    },
+    "status": "VERIFIED",
+    "decidedBy": "agent",
+    "history": [
+      {
+        "at": "2026-11-30T10:17:32.303Z",
+        "status": "VERIFIED",
+        "by": "agent",
+        "note": "R10 auto-verify: Name score 1 \u2265 0.92 and title confirmed (confidence 1).",
+        "ledgerId": "l_mx346lqnvrz2k"
+      }
+    ],
+    "timings": {
+      "d1": 0,
+      "fetch": 185,
+      "d2": 0,
+      "d3": 1,
+      "d4": 4946,
+      "total": 5132
+    },
+    "pipelineVersion": "1.1.0"
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "test": {
+    "id": "T16",
+    "kind": "failure",
+    "what": "Sibling-style name sharing family + one given name",
+    "expect": "NEEDS_HUMAN",
+    "claim": {
+      "name": "Yap Shi Ling",
+      "title": "Data Analysis with Python: From Raw Data to Insights",
+      "url": "https://www.coursera.org/account/accomplishments/verify/A9PNZ0BQMU3X"
+    }
+  },
+  "response": {
+    "id": "c_mx346qyea06ec",
+    "createdAt": "2026-11-30T10:17:39.062Z",
+    "claim": {
+      "name": "Yap Shi Ling",
+      "title": "Data Analysis with Python: From Raw Data to Insights",
+      "url": "https://www.coursera.org/account/accomplishments/verify/A9PNZ0BQMU3X"
+    },
+    "inputFlags": [],
+    "route": {
+      "decision": "D1_route",
+      "kind": "rules",
+      "ok": true,
+      "issuer": "coursera",
+      "code": "A9PNZ0BQMU3X",
+      "urlType": "course",
+      "fetchUrl": "https://www.coursera.org/account/accomplishments/verify/A9PNZ0BQMU3X",
+      "reason": "Coursera course verification link, code A9PNZ0BQMU3X."
+    },
+    "snapshot": {
+      "fetchedAt": "2026-11-30T10:17:37.359Z",
+      "finalUrl": "https://www.coursera.org/account/accomplishments/verify/A9PNZ0BQMU3X",
+      "httpStatus": 200,
+      "sha256": "a34d0f19a884989efebc09fb8841c49b442fa016339061512b4b3080bcbe0b54",
+      "bytes": 436257,
+      "ms": 299
+    },
+    "extraction": {
+      "decision": "D2_extract",
+      "kind": "rules",
+      "found": true,
+      "holderName": "Shermaine Shi Min Yap",
+      "title": "Data Analysis with Python: From Raw Data to Insights",
+      "credentialType": "course",
+      "issuedAt": "2026-11-24",
+      "issuerOrg": "Coursera",
+      "reason": "Holder, title and date read from Coursera's own page data.",
+      "evidence": [
+        "signatureTrackProfile: firstName=\"Shermaine\" middleName=\"Shi Min\" lastName=\"Yap\"",
+        "vcMembership: certificateCode=\"A9PNZ0BQMU3X\" grantedAt=1795539724499",
+        "course: name=\"Data Analysis with Python: From Raw Data to Insights\" slug=\"data-analysis-with-python\""
+      ]
+    },
+    "name": {
+      "decision": "D3_name",
+      "kind": "structured_model",
+      "claimedTokens": [
+        "yap",
+        "shi",
+        "ling"
+      ],
+      "pageTokens": [
+        "shermaine",
+        "shi",
+        "min",
+        "yap"
+      ],
+      "score": 0.583,
+      "reason": "matched [yap, shi]; claimed but not on page [ling]; on page but not claimed [shermaine, min]"
+    },
+    "title": {
+      "decision": "D4_title",
+      "typeConflict": false,
+      "kind": "llm",
+      "same": true,
+      "confidence": 1,
+      "reason": "The claimed title matches the on-page title exactly.",
+      "model": "gemini:gemini-3.1-flash-lite"
+    },
+    "final": {
+      "decision": "D5_verdict",
+      "kind": "rules",
+      "verdict": "NEEDS_HUMAN",
+      "rule": "R7 name-likely-mismatch",
+      "reason": "Likely mismatch: name score 0.583 < 0.7. matched [yap, shi]; claimed but not on page [ling]; on page but not claimed [shermaine, min]."
+    },
+    "status": "NEEDS_HUMAN",
+    "decidedBy": "agent",
+    "history": [
+      {
+        "at": "2026-11-30T10:17:39.062Z",
+        "status": "NEEDS_HUMAN",
+        "by": "agent",
+        "note": "R7 name-likely-mismatch: Likely mismatch: name score 0.583 < 0.7. matched [yap, shi]; claimed but not on page [ling]; on page but not claimed [shermaine, min].",
+        "ledgerId": "l_mx346qyegfbyy"
+      }
+    ],
+    "timings": {
+      "d1": 0,
+      "fetch": 299,
+      "d2": 2,
+      "d3": 0,
+      "d4": 1700,
+      "total": 2001
+    },
+    "pipelineVersion": "1.1.0"
+  }
+}
