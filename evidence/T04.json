@@ -1,0 +1,108 @@
+{
+  "test": {
+    "id": "T04",
+    "kind": "edge",
+    "what": "Shortened name on CV (given names dropped)",
+    "expect": "NEEDS_HUMAN",
+    "claim": {
+      "name": "Shermaine Yap",
+      "title": "Excel for Data Analysis: Essential Skills & Techniques",
+      "url": "https://www.coursera.org/account/accomplishments/verify/ER1OT0OPDBBY"
+    }
+  },
+  "response": {
+    "id": "c_mx33qnusdswdr",
+    "createdAt": "2026-11-30T10:05:08.548Z",
+    "claim": {
+      "name": "Shermaine Yap",
+      "title": "Excel for Data Analysis: Essential Skills & Techniques",
+      "url": "https://www.coursera.org/account/accomplishments/verify/ER1OT0OPDBBY"
+    },
+    "inputFlags": [],
+    "route": {
+      "decision": "D1_route",
+      "kind": "rules",
+      "ok": true,
+      "issuer": "coursera",
+      "code": "ER1OT0OPDBBY",
+      "urlType": "course",
+      "fetchUrl": "https://www.coursera.org/account/accomplishments/verify/ER1OT0OPDBBY",
+      "reason": "Coursera course verification link, code ER1OT0OPDBBY."
+    },
+    "snapshot": {
+      "fetchedAt": "2026-11-30T10:05:07.873Z",
+      "finalUrl": "https://www.coursera.org/account/accomplishments/verify/ER1OT0OPDBBY",
+      "httpStatus": 200,
+      "sha256": "b88c6f3bd627b73c8215c815ab1d38b33c6f98f530414b8da72b8ec4143ae389",
+      "bytes": 437554,
+      "ms": 573
+    },
+    "extraction": {
+      "decision": "D2_extract",
+      "kind": "rules",
+      "found": true,
+      "holderName": "Shermaine Shi Min Yap",
+      "title": "Excel for Data Analysis: Essential Skills & Techniques",
+      "credentialType": "course",
+      "issuedAt": "2026-11-03",
+      "issuerOrg": "Coursera",
+      "reason": "Holder, title and date read from Coursera's own page data.",
+      "evidence": [
+        "signatureTrackProfile: firstName=\"Shermaine\" lastName=\"Yap\"",
+        "vcMembership: certificateCode=\"ER1OT0OPDBBY\" grantedAt=1793702962871",
+        "course: name=\"Excel for Data Analysis: Essential Skills & Techniques\" slug=\"excel-basics-data-analysis-ibm\""
+      ]
+    },
+    "name": {
+      "decision": "D3_name",
+      "kind": "structured_model",
+      "claimedTokens": [
+        "shermaine",
+        "yap"
+      ],
+      "pageTokens": [
+        "shermaine",
+        "shi",
+        "min",
+        "yap"
+      ],
+      "score": 0.75,
+      "reason": "matched [shermaine, yap]; on page but not claimed [shi, min]"
+    },
+    "title": {
+      "decision": "D4_title",
+      "typeConflict": false,
+      "kind": "structured_model",
+      "same": true,
+      "confidence": 0.7,
+      "reason": "LLM unavailable (Gemini HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is c); token-overlap score 1."
+    },
+    "final": {
+      "decision": "D5_verdict",
+      "kind": "rules",
+      "verdict": "NEEDS_HUMAN",
+      "rule": "R9 below-auto-threshold",
+      "reason": "Probably the same, but not certain enough to act alone (name 0.75, title confidence 0.7). matched [shermaine, yap]; on page but not claimed [shi, min]."
+    },
+    "status": "NEEDS_HUMAN",
+    "decidedBy": "agent",
+    "history": [
+      {
+        "at": "2026-11-30T10:05:08.548Z",
+        "status": "NEEDS_HUMAN",
+        "by": "agent",
+        "note": "R9 below-auto-threshold: Probably the same, but not certain enough to act alone (name 0.75, title confidence 0.7). matched [shermaine, yap]; on page but not claimed [shi, min].",
+        "ledgerId": "l_mx33qnusczcdl"
+      }
+    ],
+    "timings": {
+      "d1": 1,
+      "fetch": 573,
+      "d2": 5,
+      "d3": 0,
+      "d4": 668,
+      "total": 1248
+    },
+    "pipelineVersion": "1.0.0"
+  }
+}

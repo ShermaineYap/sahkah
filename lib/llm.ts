@@ -11,9 +11,9 @@ export function llmProvider(): { provider: "gemini" | "openai" | "anthropic"; mo
   return null;
 }
 
-let cachedGemini: string | null = null;
-/** Pick the newest stable "flash" model the key can use, so a retired default never breaks the app. */
-async function geminiModel(): Promise<string> {
+let cachedGemini: string[] | null = null;
+/** Ordered list of usable Gemini "flash" models (newest stable first, then lite), so one overloaded or retired model never breaks the step. */
+async function geminiModels(): Promise<string[]> {
   if (cachedGemini) return cachedGemini;
   try {
     const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200", {
@@ -23,13 +23,41 @@ async function geminiModel(): Promise<string> {
     const names: string[] = (j.models || [])
       .filter((m: { supportedGenerationMethods?: string[] }) => m.supportedGenerationMethods?.includes("generateContent"))
       .map((m: { name: string }) => m.name.replace(/^models\//, ""))
-      .filter((n: string) => /^gemini-\d+(\.\d+)?-flash$/.test(n)); // stable, non-lite, non-preview
-    names.sort((a, b) => parseFloat(b.split("-")[1]) - parseFloat(a.split("-")[1]));
-    cachedGemini = names[0] || "gemini-2.5-flash";
+      .filter((n: string) => /^gemini-\d+(\.\d+)?-flash(-lite)?$/.test(n));
+    const ver = (n: string) => parseFloat(n.split("-")[1]);
+    const lite = (n: string) => (n.endsWith("-lite") ? 1 : 0);
+    names.sort((a, b) => lite(a) - lite(b) || ver(b) - ver(a));
+    cachedGemini = names.length ? names.slice(0, 3) : ["gemini-2.5-flash", "gemini-2.5-flash-lite"];
   } catch {
-    cachedGemini = "gemini-2.5-flash";
+    cachedGemini = ["gemini-2.5-flash", "gemini-2.5-flash-lite"];
   }
   return cachedGemini;
+}
+
+async function geminiCall(model: string, system: string, user: string, timeoutMs: number, noThinking = true): Promise<string> {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+  try {
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+      method: "POST",
+      signal: ctrl.signal,
+      headers: { "content-type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY! },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: system }] },
+        contents: [{ role: "user", parts: [{ text: user }] }],
+        generationConfig: { temperature: 0, responseMimeType: "application/json", ...(noThinking ? { thinkingConfig: { thinkingBudget: 0 } } : {}) },
+      }),
+    });
+    if (r.status === 400 && noThinking) { clearTimeout(timer); return geminiCall(model, system, user, timeoutMs, false); }
+    if (!r.ok) throw new Error(`Gemini ${model} HTTP ${r.status}`);
+    const j = await r.json();
+    return j.candidates?.[0]?.content?.parts?.map((x: { text?: string }) => x.text || "").join("") || "";
+  } catch (e) {
+    if ((e as Error).name === "AbortError") throw new Error(`Gemini ${model} timed out`);
+    throw e;
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 export async function llmJson<T>(system: string, user: string, timeoutMs = 15000): Promise<{ data: T; model: string } | null> {
@@ -40,23 +68,18 @@ export async function llmJson<T>(system: string, user: string, timeoutMs = 15000
   try {
     let text = "";
     if (p.provider === "gemini") {
-      if (!process.env.LLM_MODEL) p.model = await geminiModel();
-      const r = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${p.model}:generateContent`,
-        {
-          method: "POST",
-          signal: ctrl.signal,
-          headers: { "content-type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY! },
-          body: JSON.stringify({
-            systemInstruction: { parts: [{ text: system }] },
-            contents: [{ role: "user", parts: [{ text: user }] }],
-            generationConfig: { temperature: 0, responseMimeType: "application/json" },
-          }),
-        },
-      );
-      if (!r.ok) throw new Error(`Gemini HTTP ${r.status}: ${(await r.text()).slice(0, 200)}`);
-      const j = await r.json();
-      text = j.candidates?.[0]?.content?.parts?.map((x: { text?: string }) => x.text || "").join("") || "";
+      const models = process.env.LLM_MODEL ? [process.env.LLM_MODEL] : await geminiModels();
+      const errors: string[] = [];
+      for (const m of models) {
+        try {
+          text = await geminiCall(m, system, user, 7000);
+          p.model = m;
+          break;
+        } catch (e) {
+          errors.push((e as Error).message);
+        }
+      }
+      if (!text) throw new Error(errors.join("; "));
     } else if (p.provider === "openai") {
       const r = await fetch("https://api.openai.com/v1/chat/completions", {
         method: "POST",

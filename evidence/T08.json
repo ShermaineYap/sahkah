@@ -1,0 +1,74 @@
+{
+  "test": {
+    "id": "T08",
+    "kind": "failure",
+    "what": "Made-up verification code",
+    "expect": "COULD_NOT_CHECK",
+    "claim": {
+      "name": "Shermaine Yap Shi Min",
+      "title": "IBM Data Analyst Professional Certificate",
+      "url": "https://www.coursera.org/account/accomplishments/professional-cert/ZZZZ9999ZZZZ"
+    }
+  },
+  "response": {
+    "id": "c_mx33qs6mbp64o",
+    "createdAt": "2026-11-30T10:05:14.158Z",
+    "claim": {
+      "name": "Shermaine Yap Shi Min",
+      "title": "IBM Data Analyst Professional Certificate",
+      "url": "https://www.coursera.org/account/accomplishments/professional-cert/ZZZZ9999ZZZZ"
+    },
+    "inputFlags": [],
+    "route": {
+      "decision": "D1_route",
+      "kind": "rules",
+      "ok": true,
+      "issuer": "coursera",
+      "code": "ZZZZ9999ZZZZ",
+      "urlType": "professional_certificate",
+      "fetchUrl": "https://www.coursera.org/account/accomplishments/professional-cert/ZZZZ9999ZZZZ",
+      "reason": "Coursera professional certificate verification link, code ZZZZ9999ZZZZ."
+    },
+    "snapshot": {
+      "fetchedAt": "2026-11-30T10:05:14.153Z",
+      "finalUrl": "https://www.coursera.org/account/accomplishments/professional-cert/ZZZZ9999ZZZZ",
+      "httpStatus": 200,
+      "sha256": "fc90edda114c27a1b8b01aba77920db77bb9542f2d811600eb48d2648c29ddff",
+      "bytes": 406580,
+      "ms": 191
+    },
+    "extraction": {
+      "decision": "D2_extract",
+      "kind": "rules",
+      "found": false,
+      "credentialType": "unknown",
+      "reason": "Coursera returned no certificate for code ZZZZ9999ZZZZ. The code may be wrong, revoked, or for a different certificate type.",
+      "evidence": []
+    },
+    "final": {
+      "decision": "D5_verdict",
+      "kind": "rules",
+      "verdict": "COULD_NOT_CHECK",
+      "rule": "R3 no-certificate-at-link",
+      "reason": "Coursera returned no certificate for code ZZZZ9999ZZZZ. The code may be wrong, revoked, or for a different certificate type. The agent does not treat \"not found\" as proof of fraud."
+    },
+    "status": "COULD_NOT_CHECK",
+    "decidedBy": "agent",
+    "history": [
+      {
+        "at": "2026-11-30T10:05:14.158Z",
+        "status": "COULD_NOT_CHECK",
+        "by": "agent",
+        "note": "R3 no-certificate-at-link: Coursera returned no certificate for code ZZZZ9999ZZZZ. The code may be wrong, revoked, or for a different certificate type. The agent does not treat \"not found\" as proof of fraud.",
+        "ledgerId": "l_mx33qs6m3113j"
+      }
+    ],
+    "timings": {
+      "d1": 0,
+      "fetch": 191,
+      "d2": 4,
+      "total": 195
+    },
+    "pipelineVersion": "1.0.0"
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "test": {
+    "id": "T06",
+    "kind": "failure",
+    "what": "Real link, but a different credential claimed",
+    "expect": "NEEDS_HUMAN",
+    "claim": {
+      "name": "Shermaine Yap Shi Min",
+      "title": "Google Data Analytics Professional Certificate",
+      "url": "https://coursera.org/share/7fd3de250660ea17a02ccc578b43e454"
+    }
+  },
+  "response": {
+    "id": "c_mx33qrapr1map",
+    "createdAt": "2026-11-30T10:05:13.009Z",
+    "claim": {
+      "name": "Shermaine Yap Shi Min",
+      "title": "Google Data Analytics Professional Certificate",
+      "url": "https://coursera.org/share/7fd3de250660ea17a02ccc578b43e454"
+    },
+    "inputFlags": [],
+    "route": {
+      "decision": "D1_route",
+      "kind": "rules",
+      "ok": true,
+      "issuer": "coursera",
+      "urlType": "professional_certificate",
+      "fetchUrl": "https://www.coursera.org/share/7fd3de250660ea17a02ccc578b43e454",
+      "reason": "Coursera share link; certificate code is resolved from Coursera's own redirect (re-checked against the allowlist). Resolved to Coursera professional certificate verification link, code WOFYTGYBG9VB.",
+      "code": "WOFYTGYBG9VB"
+    },
+    "snapshot": {
+      "fetchedAt": "2026-11-30T10:05:11.325Z",
+      "finalUrl": "https://www.coursera.org/account/accomplishments/professional-cert/WOFYTGYBG9VB?utm_source=link&utm_medium=certificate&utm_content=cert_image&utm_campaign=sharing_cta&utm_product=prof",
+      "httpStatus": 200,
+      "sha256": "54ee99708e55d1f3ed99a95f2df2e9a70438304da266f6c4b025827f0a60b268",
+      "bytes": 388860,
+      "ms": 1320
+    },
+    "extraction": {
+      "decision": "D2_extract",
+      "kind": "rules",
+      "found": true,
+      "holderName": "Shermaine Shi Min Yap",
+      "title": "IBM Data Analyst",
+      "credentialType": "professional_certificate",
+      "issuedAt": "2026-11-27",
+      "issuerOrg": "Coursera",
+      "reason": "Holder, title and date read from Coursera's own page data.",
+      "evidence": [
+        "signatureTrackProfile: firstName=\"Shermaine\" lastName=\"Yap\"",
+        "certificate: verifyCode=\"WOFYTGYBG9VB\" grantedAt=1795771817983",
+        "program: name=\"IBM Data Analyst\" description mentions \"Professional Certificate\""
+      ]
+    },
+    "name": {
+      "decision": "D3_name",
+      "kind": "structured_model",
+      "claimedTokens": [
+        "shermaine",
+        "yap",
+        "shi",
+        "min"
+      ],
+      "pageTokens": [
+        "shermaine",
+        "shi",
+        "min",
+        "yap"
+      ],
+      "score": 1,
+      "reason": "matched [shermaine, yap, shi, min]"
+    },
+    "title": {
+      "decision": "D4_title",
+      "typeConflict": false,
+      "kind": "structured_model",
+      "same": false,
+      "confidence": 0.292,
+      "reason": "LLM unavailable (Gemini HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is c); token-overlap score 0.292."
+    },
+    "final": {
+      "decision": "D5_verdict",
+      "kind": "rules",
+      "verdict": "NEEDS_HUMAN",
+      "rule": "R8 title-mismatch",
+      "reason": "Title does not match the issuer's record: LLM unavailable (Gemini HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is c); token-overlap score 0.292."
+    },
+    "status": "NEEDS_HUMAN",
+    "decidedBy": "agent",
+    "history": [
+      {
+        "at": "2026-11-30T10:05:13.009Z",
+        "status": "NEEDS_HUMAN",
+        "by": "agent",
+        "note": "R8 title-mismatch: Title does not match the issuer's record: LLM unavailable (Gemini HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is c); token-overlap score 0.292.",
+        "ledgerId": "l_mx33qrapivx7v"
+      }
+    ],
+    "timings": {
+      "d1": 0,
+      "fetch": 1320,
+      "d2": 3,
+      "d3": 0,
+      "d4": 1680,
+      "total": 3003
+    },
+    "pipelineVersion": "1.0.0"
+  }
+}
