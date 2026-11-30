@@ -33,3 +33,13 @@ describe("D3 name match (structured model)", () => {
     expect(s("JOSÉ GARCÍA", "Jose Garcia")).toBe(1);
   });
 });
+
+describe("D3 regression: live test P1 (pipeline 1.1.0)", () => {
+  it("does not treat a one-letter-different short syllable as a typo", () => {
+    expect(s("Shermaine Yap Shi Ming", "Shermaine Shi Min Yap")).toBeLessThan(0.92);
+    expect(s("Lim Wei Jia", "Lim Wei Jie")).toBeLessThan(0.92);
+  });
+  it("still tolerates a typo in a long name", () => {
+    expect(s("Shermain Yap Shi Min", "Shermaine Shi Min Yap")).toBeGreaterThanOrEqual(0.92);
+  });
+});

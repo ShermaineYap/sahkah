@@ -11,8 +11,8 @@
     }
   },
   "response": {
-    "id": "c_mx33wi3nrl9o4",
-    "createdAt": "2026-11-30T10:09:41.027Z",
+    "id": "c_mx33zjfdtj3i1",
+    "createdAt": "2026-11-30T10:12:02.713Z",
     "claim": {
       "name": "Shermaine Yap Shi Min",
       "title": "IBM Data Analyst Professional Certificate",
@@ -30,12 +30,12 @@
       "reason": "Coursera course verification link, code Y8E4KW5XHMW8."
     },
     "snapshot": {
-      "fetchedAt": "2026-11-30T10:09:26.955Z",
+      "fetchedAt": "2026-11-30T10:12:01.855Z",
       "finalUrl": "https://www.coursera.org/account/accomplishments/verify/Y8E4KW5XHMW8",
       "httpStatus": 200,
-      "sha256": "ddaf2bbf4ad6a2d556a111f32a0e532141ca0602f14c71d48c2d4dd949da037d",
-      "bytes": 436030,
-      "ms": 316
+      "sha256": "d32cfb27a2add4046e8d28d2d92913ffca26f8c208a9191b0b94e08633c3c53a",
+      "bytes": 436037,
+      "ms": 315
     },
     "extraction": {
       "decision": "D2_extract",
@@ -74,36 +74,37 @@
     "title": {
       "decision": "D4_title",
       "typeConflict": false,
-      "kind": "structured_model",
+      "kind": "llm",
       "same": false,
-      "confidence": 0.675,
-      "reason": "LLM unavailable (Gemini gemini-3.8-flash HTTP 429; Gemini gemini-3.7-flash timed out; Gemini gemi); token-overlap score 0.675."
+      "confidence": 1,
+      "reason": "The claimed certificate is a professional certificate program, while the on-page title refers to a specific course within that program.",
+      "model": "gemini:gemini-3.5-flash-lite"
     },
     "final": {
       "decision": "D5_verdict",
       "kind": "rules",
       "verdict": "NEEDS_HUMAN",
       "rule": "R8 title-mismatch",
-      "reason": "Title does not match the issuer's record: LLM unavailable (Gemini gemini-3.8-flash HTTP 429; Gemini gemini-3.7-flash timed out; Gemini gemi); token-overlap score 0.675."
+      "reason": "Title does not match the issuer's record: The claimed certificate is a professional certificate program, while the on-page title refers to a specific course within that program."
     },
     "status": "NEEDS_HUMAN",
     "decidedBy": "agent",
     "history": [
       {
-        "at": "2026-11-30T10:09:41.027Z",
+        "at": "2026-11-30T10:12:02.713Z",
         "status": "NEEDS_HUMAN",
         "by": "agent",
-        "note": "R8 title-mismatch: Title does not match the issuer's record: LLM unavailable (Gemini gemini-3.8-flash HTTP 429; Gemini gemini-3.7-flash timed out; Gemini gemi); token-overlap score 0.675.",
-        "ledgerId": "l_mx33wi3ndmev2"
+        "note": "R8 title-mismatch: Title does not match the issuer's record: The claimed certificate is a professional certificate program, while the on-page title refers to a specific course within that program.",
+        "ledgerId": "l_mx33zjfd96uy2"
       }
     ],
     "timings": {
       "d1": 0,
-      "fetch": 316,
-      "d2": 2,
+      "fetch": 315,
+      "d2": 1,
       "d3": 0,
-      "d4": 14069,
-      "total": 14387
+      "d4": 855,
+      "total": 1171
     },
     "pipelineVersion": "1.0.0"
   }

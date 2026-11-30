@@ -11,8 +11,8 @@
     }
   },
   "response": {
-    "id": "c_mx33wvm8ycsgn",
-    "createdAt": "2026-11-30T10:09:58.544Z",
+    "id": "c_mx33znwn7vfzw",
+    "createdAt": "2026-11-30T10:12:08.519Z",
     "claim": {
       "name": "Atinesh Singh",
       "title": "Machine Learning (Stanford)",
@@ -30,12 +30,12 @@
       "reason": "Coursera course verification link, code GDDBFB572MUQ."
     },
     "snapshot": {
-      "fetchedAt": "2026-11-30T10:09:58.539Z",
+      "fetchedAt": "2026-11-30T10:12:08.517Z",
       "finalUrl": "https://www.coursera.org/account/accomplishments/verify/GDDBFB572MUQ",
       "httpStatus": 200,
-      "sha256": "7ebdb8d72fa835ecd2fb1d4820bb16c5acb905b7ef70e424d8eb9604efcab32a",
+      "sha256": "62df7a1367dcabd1add9f4c3041fcf0faf7d5c28cc17beb8e6113c9ebd42f78a",
       "bytes": 381245,
-      "ms": 210
+      "ms": 208
     },
     "extraction": {
       "decision": "D2_extract",
@@ -76,19 +76,19 @@
     "decidedBy": "agent",
     "history": [
       {
-        "at": "2026-11-30T10:09:58.544Z",
+        "at": "2026-11-30T10:12:08.519Z",
         "status": "NEEDS_HUMAN",
         "by": "agent",
         "note": "R6 missing-field: Certificate and holder found, but the page does not state the course title (course may be retired).",
-        "ledgerId": "l_mx33wvm8c2nw1"
+        "ledgerId": "l_mx33znwnwmyg0"
       }
     ],
     "timings": {
       "d1": 0,
-      "fetch": 210,
-      "d2": 4,
+      "fetch": 208,
+      "d2": 1,
       "d3": 0,
-      "total": 214
+      "total": 209
     },
     "pipelineVersion": "1.0.0"
   }

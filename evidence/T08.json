@@ -11,8 +11,8 @@
     }
   },
   "response": {
-    "id": "c_mx33widw87933",
-    "createdAt": "2026-11-30T10:09:41.397Z",
+    "id": "c_mx33zjnia0b7b",
+    "createdAt": "2026-11-30T10:12:03.006Z",
     "claim": {
       "name": "Shermaine Yap Shi Min",
       "title": "IBM Data Analyst Professional Certificate",
@@ -30,12 +30,12 @@
       "reason": "Coursera professional certificate verification link, code ZZZZ9999ZZZZ."
     },
     "snapshot": {
-      "fetchedAt": "2026-11-30T10:09:41.391Z",
+      "fetchedAt": "2026-11-30T10:12:03.001Z",
       "finalUrl": "https://www.coursera.org/account/accomplishments/professional-cert/ZZZZ9999ZZZZ",
       "httpStatus": 200,
-      "sha256": "f4059c659f115c4c3ad7c562adec5efe5ae586b96268ce1e84f9e85e9737a3af",
-      "bytes": 406573,
-      "ms": 230
+      "sha256": "bdb1773ec191000dc43232618ed64959b9141ff445320629210658f3fb680dfa",
+      "bytes": 406580,
+      "ms": 181
     },
     "extraction": {
       "decision": "D2_extract",
@@ -56,18 +56,18 @@
     "decidedBy": "agent",
     "history": [
       {
-        "at": "2026-11-30T10:09:41.397Z",
+        "at": "2026-11-30T10:12:03.006Z",
         "status": "COULD_NOT_CHECK",
         "by": "agent",
         "note": "R3 no-certificate-at-link: Coursera returned no certificate for code ZZZZ9999ZZZZ. The code may be wrong, revoked, or for a different certificate type. The agent does not treat \"not found\" as proof of fraud.",
-        "ledgerId": "l_mx33widw2g81m"
+        "ledgerId": "l_mx33zjniendfl"
       }
     ],
     "timings": {
       "d1": 0,
-      "fetch": 230,
-      "d2": 3,
-      "total": 233
+      "fetch": 181,
+      "d2": 4,
+      "total": 185
     },
     "pipelineVersion": "1.0.0"
   }

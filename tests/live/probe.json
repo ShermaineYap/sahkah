@@ -1,0 +1,10 @@
+[
+ { "id": "P1", "kind": "probe", "what": "One-letter different given name (Shi Ming vs Shi Min)", "expect": "NEEDS_HUMAN",
+   "claim": { "name": "Shermaine Yap Shi Ming", "title": "Data Analysis with Python: From Raw Data to Insights", "url": "https://www.coursera.org/account/accomplishments/verify/A9PNZ0BQMU3X" } },
+ { "id": "P2", "kind": "probe", "what": "Sibling-style name sharing family + one given name", "expect": "NEEDS_HUMAN",
+   "claim": { "name": "Yap Shi Ling", "title": "Data Analysis with Python: From Raw Data to Insights", "url": "https://www.coursera.org/account/accomplishments/verify/A9PNZ0BQMU3X" } },
+ { "id": "P3", "kind": "probe", "what": "Course's former name (Coursera renamed it)", "expect": ["VERIFIED","NEEDS_HUMAN"],
+   "claim": { "name": "Shermaine Yap Shi Min", "title": "Excel Basics for Data Analysis", "url": "https://www.coursera.org/account/accomplishments/verify/ER1OT0OPDBBY" } },
+ { "id": "P4", "kind": "probe", "what": "Sister course claimed (Visualization vs Analysis)", "expect": "NEEDS_HUMAN",
+   "claim": { "name": "Shermaine Yap Shi Min", "title": "Data Visualization with Python", "url": "https://www.coursera.org/account/accomplishments/verify/A9PNZ0BQMU3X" } }
+]

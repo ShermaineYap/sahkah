@@ -11,8 +11,8 @@
     }
   },
   "response": {
-    "id": "c_mx33w0i3p63fd",
-    "createdAt": "2026-11-30T10:09:18.219Z",
+    "id": "c_mx33zggzfizqw",
+    "createdAt": "2026-11-30T10:11:58.883Z",
     "claim": {
       "name": "Nur Aisyah binti Ahmad",
       "title": "Python for Data Science & AI: Hands-On Development",
@@ -30,12 +30,12 @@
       "reason": "Coursera course verification link, code 5GW41W2PISM0."
     },
     "snapshot": {
-      "fetchedAt": "2026-11-30T10:09:00.225Z",
+      "fetchedAt": "2026-11-30T10:11:57.579Z",
       "finalUrl": "https://www.coursera.org/account/accomplishments/verify/5GW41W2PISM0",
       "httpStatus": 200,
-      "sha256": "dfa191432496ecf1aa981cecd9a03ce6b194901fa6cca0c1767605e3e2c1048f",
+      "sha256": "c5fd2591ed7c81fdf43857cb6dd6a3ab1a3e6eb921025a4a2a6cbfe417377b93",
       "bytes": 434838,
-      "ms": 821
+      "ms": 695
     },
     "extraction": {
       "decision": "D2_extract",
@@ -73,10 +73,11 @@
     "title": {
       "decision": "D4_title",
       "typeConflict": false,
-      "kind": "structured_model",
+      "kind": "llm",
       "same": true,
-      "confidence": 0.7,
-      "reason": "LLM unavailable (Gemini gemini-3.8-flash HTTP 503; Gemini gemini-3.7-flash timed out; Gemini gemi); token-overlap score 1."
+      "confidence": 1,
+      "reason": "The claimed title and the official page title are an exact match.",
+      "model": "gemini:gemini-3.5-flash-lite"
     },
     "final": {
       "decision": "D5_verdict",
@@ -89,20 +90,20 @@
     "decidedBy": "agent",
     "history": [
       {
-        "at": "2026-11-30T10:09:18.219Z",
+        "at": "2026-11-30T10:11:58.883Z",
         "status": "NEEDS_HUMAN",
         "by": "agent",
         "note": "R7 name-likely-mismatch: Likely mismatch: name score 0 < 0.7. matched [none]; claimed but not on page [nur, aisyah, ahmad]; on page but not claimed [shermaine, shi, min, yap].",
-        "ledgerId": "l_mx33w0i3pkj7b"
+        "ledgerId": "l_mx33zggzhah32"
       }
     ],
     "timings": {
-      "d1": 1,
-      "fetch": 821,
-      "d2": 2,
-      "d3": 0,
-      "d4": 17991,
-      "total": 18815
+      "d1": 0,
+      "fetch": 695,
+      "d2": 1,
+      "d3": 1,
+      "d4": 1301,
+      "total": 1998
     },
     "pipelineVersion": "1.0.0"
   }

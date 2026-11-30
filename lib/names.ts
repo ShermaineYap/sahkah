@@ -57,6 +57,9 @@ export function jaroWinkler(a: string, b: string): number {
 function tokenSim(a: string, b: string): number {
   if (a === b) return 1;
   if (a.length === 1 || b.length === 1) return a[0] === b[0] ? 0.85 : 0; // initial
+  // Short syllables (common in Chinese, Tamil and Malay names) must match exactly:
+  // "Min" vs "Ming" or "Wei" vs "Way" are different names, not typos. (Found in live test P1.)
+  if (a.length <= 4 && b.length <= 4) return 0;
   const s = jaroWinkler(a, b);
   return s >= 0.88 ? s : 0; // below this, treat as different words
 }

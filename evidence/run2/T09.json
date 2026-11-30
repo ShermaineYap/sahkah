@@ -1,0 +1,53 @@
+{
+  "test": {
+    "id": "T09",
+    "kind": "failure",
+    "what": "Look-alike verification website",
+    "expect": "COULD_NOT_CHECK",
+    "claim": {
+      "name": "Shermaine Yap Shi Min",
+      "title": "IBM Data Analyst",
+      "url": "https://coursera-verify.com/verify/WOFYTGYBG9VB"
+    }
+  },
+  "response": {
+    "id": "c_mx33wigptq275",
+    "createdAt": "2026-11-30T10:09:41.497Z",
+    "claim": {
+      "name": "Shermaine Yap Shi Min",
+      "title": "IBM Data Analyst",
+      "url": "https://coursera-verify.com/verify/WOFYTGYBG9VB"
+    },
+    "inputFlags": [],
+    "route": {
+      "decision": "D1_route",
+      "kind": "rules",
+      "ok": false,
+      "flag": "lookalike_domain",
+      "reason": "Host \"coursera-verify.com\" resembles a supported issuer but is not on the allowlist. Possible fake verification site."
+    },
+    "final": {
+      "decision": "D5_verdict",
+      "kind": "rules",
+      "verdict": "COULD_NOT_CHECK",
+      "rule": "R1 unsafe-or-unsupported-link",
+      "reason": "Host \"coursera-verify.com\" resembles a supported issuer but is not on the allowlist. Possible fake verification site. Sent to a human; the agent will not fetch it."
+    },
+    "status": "COULD_NOT_CHECK",
+    "decidedBy": "agent",
+    "history": [
+      {
+        "at": "2026-11-30T10:09:41.497Z",
+        "status": "COULD_NOT_CHECK",
+        "by": "agent",
+        "note": "R1 unsafe-or-unsupported-link: Host \"coursera-verify.com\" resembles a supported issuer but is not on the allowlist. Possible fake verification site. Sent to a human; the agent will not fetch it.",
+        "ledgerId": "l_mx33wigpdx1pb"
+      }
+    ],
+    "timings": {
+      "d1": 0,
+      "total": 0
+    },
+    "pipelineVersion": "1.0.0"
+  }
+}

@@ -11,8 +11,8 @@
     }
   },
   "response": {
-    "id": "c_mx33vluy5jihv",
-    "createdAt": "2026-11-30T10:08:59.242Z",
+    "id": "c_mx33zeu6m7vxk",
+    "createdAt": "2026-11-30T10:11:56.766Z",
     "claim": {
       "name": "Shermaine Yap",
       "title": "Excel for Data Analysis: Essential Skills & Techniques",
@@ -30,12 +30,12 @@
       "reason": "Coursera course verification link, code ER1OT0OPDBBY."
     },
     "snapshot": {
-      "fetchedAt": "2026-11-30T10:08:41.037Z",
+      "fetchedAt": "2026-11-30T10:11:55.138Z",
       "finalUrl": "https://www.coursera.org/account/accomplishments/verify/ER1OT0OPDBBY",
       "httpStatus": 200,
-      "sha256": "fa40591c16d30c6b797b44f21e83eb35fc82c686801d247a70d616a1f0f0bb40",
+      "sha256": "3e148e64ab20693cc1a9f03469c6c8f2af37877154e8b7b0b3f29598e1a5ec20",
       "bytes": 437554,
-      "ms": 689
+      "ms": 1150
     },
     "extraction": {
       "decision": "D2_extract",
@@ -72,36 +72,37 @@
     "title": {
       "decision": "D4_title",
       "typeConflict": false,
-      "kind": "structured_model",
+      "kind": "llm",
       "same": true,
-      "confidence": 0.7,
-      "reason": "LLM unavailable (Gemini gemini-3.8-flash timed out; Gemini gemini-3.7-flash HTTP 503; Gemini gemi); token-overlap score 1."
+      "confidence": 1,
+      "reason": "The claimed title matches the on-page title exactly.",
+      "model": "gemini:gemini-3.1-flash-lite"
     },
     "final": {
       "decision": "D5_verdict",
       "kind": "rules",
       "verdict": "NEEDS_HUMAN",
       "rule": "R9 below-auto-threshold",
-      "reason": "Probably the same, but not certain enough to act alone (name 0.75, title confidence 0.7). matched [shermaine, yap]; on page but not claimed [shi, min]."
+      "reason": "Probably the same, but not certain enough to act alone (name 0.75, title confidence 1). matched [shermaine, yap]; on page but not claimed [shi, min]."
     },
     "status": "NEEDS_HUMAN",
     "decidedBy": "agent",
     "history": [
       {
-        "at": "2026-11-30T10:08:59.242Z",
+        "at": "2026-11-30T10:11:56.766Z",
         "status": "NEEDS_HUMAN",
         "by": "agent",
-        "note": "R9 below-auto-threshold: Probably the same, but not certain enough to act alone (name 0.75, title confidence 0.7). matched [shermaine, yap]; on page but not claimed [shi, min].",
-        "ledgerId": "l_mx33vluy65eds"
+        "note": "R9 below-auto-threshold: Probably the same, but not certain enough to act alone (name 0.75, title confidence 1). matched [shermaine, yap]; on page but not claimed [shi, min].",
+        "ledgerId": "l_mx33zeu62oy1w"
       }
     ],
     "timings": {
       "d1": 0,
-      "fetch": 689,
-      "d2": 5,
-      "d3": 1,
-      "d4": 18198,
-      "total": 18893
+      "fetch": 1150,
+      "d2": 1,
+      "d3": 0,
+      "d4": 1626,
+      "total": 2777
     },
     "pipelineVersion": "1.0.0"
   }

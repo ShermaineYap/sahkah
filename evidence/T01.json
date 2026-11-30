@@ -11,8 +11,8 @@
     }
   },
   "response": {
-    "id": "c_mx33uryade6fp",
-    "createdAt": "2026-11-30T10:08:20.482Z",
+    "id": "c_mx33zaib8dphe",
+    "createdAt": "2026-11-30T10:11:51.155Z",
     "claim": {
       "name": "Shermaine Yap Shi Min",
       "title": "IBM Data Analyst Professional Certificate",
@@ -30,12 +30,12 @@
       "code": "WOFYTGYBG9VB"
     },
     "snapshot": {
-      "fetchedAt": "2026-11-30T10:07:59.387Z",
+      "fetchedAt": "2026-11-30T10:11:50.200Z",
       "finalUrl": "https://www.coursera.org/account/accomplishments/professional-cert/WOFYTGYBG9VB?utm_source=link&utm_medium=certificate&utm_content=cert_image&utm_campaign=sharing_cta&utm_product=prof",
       "httpStatus": 200,
-      "sha256": "77cd24ca6b62c8def62e6b73534e123a426cc52076b45cf3aa7767211c63550d",
+      "sha256": "125c347af626800966d694a900b76f4f01299ba9383a8371bb16175f52201cbf",
       "bytes": 388860,
-      "ms": 308
+      "ms": 2326
     },
     "extraction": {
       "decision": "D2_extract",
@@ -74,36 +74,37 @@
     "title": {
       "decision": "D4_title",
       "typeConflict": false,
-      "kind": "structured_model",
+      "kind": "llm",
       "same": true,
-      "confidence": 0.7,
-      "reason": "LLM unavailable (Gemini gemini-3.8-flash timed out; Gemini gemini-3.7-flash timed out; Gemini gem); token-overlap score 0.875."
+      "confidence": 1,
+      "reason": "The claimed title and the on-page title refer to the exact same professional certificate, with the claimed title just including the word 'Professional'.",
+      "model": "gemini:gemini-3.5-flash-lite"
     },
     "final": {
       "decision": "D5_verdict",
       "kind": "rules",
-      "verdict": "NEEDS_HUMAN",
-      "rule": "R9 below-auto-threshold",
-      "reason": "Probably the same, but not certain enough to act alone (name 1, title confidence 0.7). matched [shermaine, yap, shi, min]."
+      "verdict": "VERIFIED",
+      "rule": "R10 auto-verify",
+      "reason": "Name score 1 \u2265 0.92 and title confirmed (confidence 1)."
     },
-    "status": "NEEDS_HUMAN",
+    "status": "VERIFIED",
     "decidedBy": "agent",
     "history": [
       {
-        "at": "2026-11-30T10:08:20.482Z",
-        "status": "NEEDS_HUMAN",
+        "at": "2026-11-30T10:11:51.155Z",
+        "status": "VERIFIED",
         "by": "agent",
-        "note": "R9 below-auto-threshold: Probably the same, but not certain enough to act alone (name 1, title confidence 0.7). matched [shermaine, yap, shi, min].",
-        "ledgerId": "l_mx33uryag9kin"
+        "note": "R10 auto-verify: Name score 1 \u2265 0.92 and title confirmed (confidence 1).",
+        "ledgerId": "l_mx33zaibotmdx"
       }
     ],
     "timings": {
       "d1": 1,
-      "fetch": 308,
+      "fetch": 2326,
       "d2": 5,
-      "d3": 5,
-      "d4": 21084,
-      "total": 21403
+      "d3": 1,
+      "d4": 948,
+      "total": 3281
     },
     "pipelineVersion": "1.0.0"
   }

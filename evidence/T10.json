@@ -11,8 +11,8 @@
     }
   },
   "response": {
-    "id": "c_mx33wijk9z0h4",
-    "createdAt": "2026-11-30T10:09:41.600Z",
+    "id": "c_mx33zjuegsyyj",
+    "createdAt": "2026-11-30T10:12:03.254Z",
     "claim": {
       "name": "Rajesh a/l Kumar",
       "title": "Python Bootcamp",
@@ -37,16 +37,16 @@
     "decidedBy": "agent",
     "history": [
       {
-        "at": "2026-11-30T10:09:41.600Z",
+        "at": "2026-11-30T10:12:03.254Z",
         "status": "COULD_NOT_CHECK",
         "by": "agent",
         "note": "R1 unsafe-or-unsupported-link: Issuer \"www.udemy.com\" is not supported yet. Sent to a human; the agent will not fetch it.",
-        "ledgerId": "l_mx33wijkwxy7p"
+        "ledgerId": "l_mx33zjuery3lf"
       }
     ],
     "timings": {
-      "d1": 0,
-      "total": 0
+      "d1": 1,
+      "total": 1
     },
     "pipelineVersion": "1.0.0"
   }

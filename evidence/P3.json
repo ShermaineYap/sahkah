@@ -1,0 +1,114 @@
+{
+  "test": {
+    "id": "P3",
+    "kind": "probe",
+    "what": "Course's former name (Coursera renamed it)",
+    "expect": [
+      "VERIFIED",
+      "NEEDS_HUMAN"
+    ],
+    "claim": {
+      "name": "Shermaine Yap Shi Min",
+      "title": "Excel Basics for Data Analysis",
+      "url": "https://www.coursera.org/account/accomplishments/verify/ER1OT0OPDBBY"
+    }
+  },
+  "response": {
+    "id": "c_mx3407wpoukxd",
+    "createdAt": "2026-11-30T10:12:34.441Z",
+    "claim": {
+      "name": "Shermaine Yap Shi Min",
+      "title": "Excel Basics for Data Analysis",
+      "url": "https://www.coursera.org/account/accomplishments/verify/ER1OT0OPDBBY"
+    },
+    "inputFlags": [],
+    "route": {
+      "decision": "D1_route",
+      "kind": "rules",
+      "ok": true,
+      "issuer": "coursera",
+      "code": "ER1OT0OPDBBY",
+      "urlType": "course",
+      "fetchUrl": "https://www.coursera.org/account/accomplishments/verify/ER1OT0OPDBBY",
+      "reason": "Coursera course verification link, code ER1OT0OPDBBY."
+    },
+    "snapshot": {
+      "fetchedAt": "2026-11-30T10:12:32.746Z",
+      "finalUrl": "https://www.coursera.org/account/accomplishments/verify/ER1OT0OPDBBY",
+      "httpStatus": 200,
+      "sha256": "5d4544c0c00b54ecd88b5c209fd16eb6c8cc7c8ab15dbc29aadfd41423acff4a",
+      "bytes": 437554,
+      "ms": 930
+    },
+    "extraction": {
+      "decision": "D2_extract",
+      "kind": "rules",
+      "found": true,
+      "holderName": "Shermaine Shi Min Yap",
+      "title": "Excel for Data Analysis: Essential Skills & Techniques",
+      "credentialType": "course",
+      "issuedAt": "2026-11-03",
+      "issuerOrg": "Coursera",
+      "reason": "Holder, title and date read from Coursera's own page data.",
+      "evidence": [
+        "signatureTrackProfile: firstName=\"Shermaine\" lastName=\"Yap\"",
+        "vcMembership: certificateCode=\"ER1OT0OPDBBY\" grantedAt=1793702962871",
+        "course: name=\"Excel for Data Analysis: Essential Skills & Techniques\" slug=\"excel-basics-data-analysis-ibm\""
+      ]
+    },
+    "name": {
+      "decision": "D3_name",
+      "kind": "structured_model",
+      "claimedTokens": [
+        "shermaine",
+        "yap",
+        "shi",
+        "min"
+      ],
+      "pageTokens": [
+        "shermaine",
+        "shi",
+        "min",
+        "yap"
+      ],
+      "score": 1,
+      "reason": "matched [shermaine, yap, shi, min]"
+    },
+    "title": {
+      "decision": "D4_title",
+      "typeConflict": false,
+      "kind": "llm",
+      "same": false,
+      "confidence": 0.7,
+      "reason": "The claimed title is a generic introductory course, while the on-page title specifies a more comprehensive set of essential skills and techniques.",
+      "model": "gemini:gemini-3.1-flash-lite"
+    },
+    "final": {
+      "decision": "D5_verdict",
+      "kind": "rules",
+      "verdict": "NEEDS_HUMAN",
+      "rule": "R8 title-mismatch",
+      "reason": "Title does not match the issuer's record: The claimed title is a generic introductory course, while the on-page title specifies a more comprehensive set of essential skills and techniques."
+    },
+    "status": "NEEDS_HUMAN",
+    "decidedBy": "agent",
+    "history": [
+      {
+        "at": "2026-11-30T10:12:34.441Z",
+        "status": "NEEDS_HUMAN",
+        "by": "agent",
+        "note": "R8 title-mismatch: Title does not match the issuer's record: The claimed title is a generic introductory course, while the on-page title specifies a more comprehensive set of essential skills and techniques.",
+        "ledgerId": "l_mx3407wp9oz99"
+      }
+    ],
+    "timings": {
+      "d1": 0,
+      "fetch": 930,
+      "d2": 6,
+      "d3": 0,
+      "d4": 1688,
+      "total": 2624
+    },
+    "pipelineVersion": "1.0.0"
+  }
+}

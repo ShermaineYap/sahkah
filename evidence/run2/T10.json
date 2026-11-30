@@ -1,0 +1,53 @@
+{
+  "test": {
+    "id": "T10",
+    "kind": "failure",
+    "what": "Unsupported issuer (Udemy)",
+    "expect": "COULD_NOT_CHECK",
+    "claim": {
+      "name": "Rajesh a/l Kumar",
+      "title": "Python Bootcamp",
+      "url": "https://www.udemy.com/certificate/UC-1234abcd/"
+    }
+  },
+  "response": {
+    "id": "c_mx33wijk9z0h4",
+    "createdAt": "2026-11-30T10:09:41.600Z",
+    "claim": {
+      "name": "Rajesh a/l Kumar",
+      "title": "Python Bootcamp",
+      "url": "https://www.udemy.com/certificate/UC-1234abcd/"
+    },
+    "inputFlags": [],
+    "route": {
+      "decision": "D1_route",
+      "kind": "rules",
+      "ok": false,
+      "flag": "unsupported_issuer",
+      "reason": "Issuer \"www.udemy.com\" is not supported yet."
+    },
+    "final": {
+      "decision": "D5_verdict",
+      "kind": "rules",
+      "verdict": "COULD_NOT_CHECK",
+      "rule": "R1 unsafe-or-unsupported-link",
+      "reason": "Issuer \"www.udemy.com\" is not supported yet. Sent to a human; the agent will not fetch it."
+    },
+    "status": "COULD_NOT_CHECK",
+    "decidedBy": "agent",
+    "history": [
+      {
+        "at": "2026-11-30T10:09:41.600Z",
+        "status": "COULD_NOT_CHECK",
+        "by": "agent",
+        "note": "R1 unsafe-or-unsupported-link: Issuer \"www.udemy.com\" is not supported yet. Sent to a human; the agent will not fetch it.",
+        "ledgerId": "l_mx33wijkwxy7p"
+      }
+    ],
+    "timings": {
+      "d1": 0,
+      "total": 0
+    },
+    "pipelineVersion": "1.0.0"
+  }
+}

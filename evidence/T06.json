@@ -11,8 +11,8 @@
     }
   },
   "response": {
-    "id": "c_mx33w6woa54rd",
-    "createdAt": "2026-11-30T10:09:26.520Z",
+    "id": "c_mx33zif3ch7pb",
+    "createdAt": "2026-11-30T10:12:01.407Z",
     "claim": {
       "name": "Shermaine Yap Shi Min",
       "title": "Google Data Analytics Professional Certificate",
@@ -30,12 +30,12 @@
       "code": "WOFYTGYBG9VB"
     },
     "snapshot": {
-      "fetchedAt": "2026-11-30T10:09:19.093Z",
+      "fetchedAt": "2026-11-30T10:12:00.703Z",
       "finalUrl": "https://www.coursera.org/account/accomplishments/professional-cert/WOFYTGYBG9VB?utm_source=link&utm_medium=certificate&utm_content=cert_image&utm_campaign=sharing_cta&utm_product=prof",
       "httpStatus": 200,
-      "sha256": "878e6d5537e6c06ba52bc21a54ceed84f7d400b07c15de00e3d82bc1f82229ed",
+      "sha256": "39d37ad30478bfe3aebeaaaed0ec997eee2f5632d60ab805f0b4dc29b763b31f",
       "bytes": 388860,
-      "ms": 627
+      "ms": 1102
     },
     "extraction": {
       "decision": "D2_extract",
@@ -74,36 +74,37 @@
     "title": {
       "decision": "D4_title",
       "typeConflict": false,
-      "kind": "structured_model",
+      "kind": "llm",
       "same": false,
-      "confidence": 0.292,
-      "reason": "LLM unavailable (Gemini gemini-3.8-flash HTTP 503; Gemini gemini-3.7-flash HTTP 503; Gemini gemin); token-overlap score 0.292."
+      "confidence": 1,
+      "reason": "The claimed credential is from Google while the official page is for an IBM credential.",
+      "model": "gemini:gemini-3.5-flash-lite"
     },
     "final": {
       "decision": "D5_verdict",
       "kind": "rules",
       "verdict": "NEEDS_HUMAN",
       "rule": "R8 title-mismatch",
-      "reason": "Title does not match the issuer's record: LLM unavailable (Gemini gemini-3.8-flash HTTP 503; Gemini gemini-3.7-flash HTTP 503; Gemini gemin); token-overlap score 0.292."
+      "reason": "Title does not match the issuer's record: The claimed credential is from Google while the official page is for an IBM credential."
     },
     "status": "NEEDS_HUMAN",
     "decidedBy": "agent",
     "history": [
       {
-        "at": "2026-11-30T10:09:26.520Z",
+        "at": "2026-11-30T10:12:01.407Z",
         "status": "NEEDS_HUMAN",
         "by": "agent",
-        "note": "R8 title-mismatch: Title does not match the issuer's record: LLM unavailable (Gemini gemini-3.8-flash HTTP 503; Gemini gemini-3.7-flash HTTP 503; Gemini gemin); token-overlap score 0.292.",
-        "ledgerId": "l_mx33w6wo98r9c"
+        "note": "R8 title-mismatch: Title does not match the issuer's record: The claimed credential is from Google while the official page is for an IBM credential.",
+        "ledgerId": "l_mx33zif3p96eq"
       }
     ],
     "timings": {
-      "d1": 1,
-      "fetch": 627,
-      "d2": 11,
+      "d1": 0,
+      "fetch": 1102,
+      "d2": 4,
       "d3": 1,
-      "d4": 7414,
-      "total": 8054
+      "d4": 697,
+      "total": 1804
     },
     "pipelineVersion": "1.0.0"
   }

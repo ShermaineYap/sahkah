@@ -1,0 +1,111 @@
+{
+  "test": {
+    "id": "P4",
+    "kind": "probe",
+    "what": "Sister course claimed (Visualization vs Analysis)",
+    "expect": "NEEDS_HUMAN",
+    "claim": {
+      "name": "Shermaine Yap Shi Min",
+      "title": "Data Visualization with Python",
+      "url": "https://www.coursera.org/account/accomplishments/verify/A9PNZ0BQMU3X"
+    }
+  },
+  "response": {
+    "id": "c_mx3408qsjwa47",
+    "createdAt": "2026-11-30T10:12:35.524Z",
+    "claim": {
+      "name": "Shermaine Yap Shi Min",
+      "title": "Data Visualization with Python",
+      "url": "https://www.coursera.org/account/accomplishments/verify/A9PNZ0BQMU3X"
+    },
+    "inputFlags": [],
+    "route": {
+      "decision": "D1_route",
+      "kind": "rules",
+      "ok": true,
+      "issuer": "coursera",
+      "code": "A9PNZ0BQMU3X",
+      "urlType": "course",
+      "fetchUrl": "https://www.coursera.org/account/accomplishments/verify/A9PNZ0BQMU3X",
+      "reason": "Coursera course verification link, code A9PNZ0BQMU3X."
+    },
+    "snapshot": {
+      "fetchedAt": "2026-11-30T10:12:34.869Z",
+      "finalUrl": "https://www.coursera.org/account/accomplishments/verify/A9PNZ0BQMU3X",
+      "httpStatus": 200,
+      "sha256": "f34b21bb8ce6f5690917d31d7a09471f666391b78cba450a618c395558d750a5",
+      "bytes": 436264,
+      "ms": 316
+    },
+    "extraction": {
+      "decision": "D2_extract",
+      "kind": "rules",
+      "found": true,
+      "holderName": "Shermaine Shi Min Yap",
+      "title": "Data Analysis with Python: From Raw Data to Insights",
+      "credentialType": "course",
+      "issuedAt": "2026-11-24",
+      "issuerOrg": "Coursera",
+      "reason": "Holder, title and date read from Coursera's own page data.",
+      "evidence": [
+        "signatureTrackProfile: firstName=\"Shermaine\" lastName=\"Yap\"",
+        "vcMembership: certificateCode=\"A9PNZ0BQMU3X\" grantedAt=1795539724499",
+        "course: name=\"Data Analysis with Python: From Raw Data to Insights\" slug=\"data-analysis-with-python\""
+      ]
+    },
+    "name": {
+      "decision": "D3_name",
+      "kind": "structured_model",
+      "claimedTokens": [
+        "shermaine",
+        "yap",
+        "shi",
+        "min"
+      ],
+      "pageTokens": [
+        "shermaine",
+        "shi",
+        "min",
+        "yap"
+      ],
+      "score": 1,
+      "reason": "matched [shermaine, yap, shi, min]"
+    },
+    "title": {
+      "decision": "D4_title",
+      "typeConflict": false,
+      "kind": "llm",
+      "same": false,
+      "confidence": 0.9,
+      "reason": "Data Visualization with Python focuses on plotting and charts, whereas Data Analysis with Python covers a broader scope including raw data and insights.",
+      "model": "gemini:gemini-3.5-flash-lite"
+    },
+    "final": {
+      "decision": "D5_verdict",
+      "kind": "rules",
+      "verdict": "NEEDS_HUMAN",
+      "rule": "R8 title-mismatch",
+      "reason": "Title does not match the issuer's record: Data Visualization with Python focuses on plotting and charts, whereas Data Analysis with Python covers a broader scope including raw data and insights."
+    },
+    "status": "NEEDS_HUMAN",
+    "decidedBy": "agent",
+    "history": [
+      {
+        "at": "2026-11-30T10:12:35.524Z",
+        "status": "NEEDS_HUMAN",
+        "by": "agent",
+        "note": "R8 title-mismatch: Title does not match the issuer's record: Data Visualization with Python focuses on plotting and charts, whereas Data Analysis with Python covers a broader scope including raw data and insights.",
+        "ledgerId": "l_mx3408qsu73ri"
+      }
+    ],
+    "timings": {
+      "d1": 0,
+      "fetch": 316,
+      "d2": 2,
+      "d3": 0,
+      "d4": 652,
+      "total": 970
+    },
+    "pipelineVersion": "1.0.0"
+  }
+}

@@ -8,7 +8,7 @@ import { titleMatch } from "./title";
 import type { CaseRecord, Claim, Extraction, Snapshot } from "./types";
 import { decide } from "./verdict";
 
-export const PIPELINE_VERSION = "1.0.0";
+export const PIPELINE_VERSION = "1.1.0";
 
 /** D2 fallback: LLM reads visible page text. Every value must appear verbatim on the page or it is discarded. */
 async function llmExtractFallback(html: string, prior: Extraction): Promise<Extraction> {
