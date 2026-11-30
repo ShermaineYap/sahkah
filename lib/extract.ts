@@ -79,7 +79,7 @@ export function extractCoursera(html: string, code: string, urlType: CredentialT
       .join(" ")
       .replace(/\s+/g, " ")
       .trim();
-    evidence.push(`signatureTrackProfile: firstName="${profile.firstName}" lastName="${profile.lastName}"`);
+    evidence.push(`signatureTrackProfile: firstName="${profile.firstName}"${profile.middleName ? ` middleName="${profile.middleName}"` : ""} lastName="${profile.lastName}"`);
   }
 
   let title: string | undefined;
