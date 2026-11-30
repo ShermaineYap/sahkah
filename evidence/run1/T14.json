@@ -1,0 +1,95 @@
+{
+  "test": {
+    "id": "T14",
+    "kind": "failure",
+    "what": "Retired course: page shows holder but no course title",
+    "expect": "NEEDS_HUMAN",
+    "claim": {
+      "name": "Atinesh Singh",
+      "title": "Machine Learning (Stanford)",
+      "url": "https://www.coursera.org/account/accomplishments/verify/GDDBFB572MUQ"
+    }
+  },
+  "response": {
+    "id": "c_mx33r62jhv1yf",
+    "createdAt": "2026-11-30T10:05:32.155Z",
+    "claim": {
+      "name": "Atinesh Singh",
+      "title": "Machine Learning (Stanford)",
+      "url": "https://www.coursera.org/account/accomplishments/verify/GDDBFB572MUQ"
+    },
+    "inputFlags": [],
+    "route": {
+      "decision": "D1_route",
+      "kind": "rules",
+      "ok": true,
+      "issuer": "coursera",
+      "code": "GDDBFB572MUQ",
+      "urlType": "course",
+      "fetchUrl": "https://www.coursera.org/account/accomplishments/verify/GDDBFB572MUQ",
+      "reason": "Coursera course verification link, code GDDBFB572MUQ."
+    },
+    "snapshot": {
+      "fetchedAt": "2026-11-30T10:05:32.152Z",
+      "finalUrl": "https://www.coursera.org/account/accomplishments/verify/GDDBFB572MUQ",
+      "httpStatus": 200,
+      "sha256": "65ab1cafddcbdf2374cfea43f06c33619b565a567975e7cdcf27240cfcc8ac84",
+      "bytes": 381245,
+      "ms": 237
+    },
+    "extraction": {
+      "decision": "D2_extract",
+      "kind": "rules",
+      "found": true,
+      "holderName": "Atinesh Singh",
+      "credentialType": "course",
+      "issuedAt": "2016-05-21",
+      "issuerOrg": "Coursera",
+      "reason": "Certificate and holder found, but the page does not state the course title (course may be retired).",
+      "evidence": [
+        "signatureTrackProfile: firstName=\"Atinesh\" lastName=\"Singh\"",
+        "vcMembership: certificateCode=\"GDDBFB572MUQ\" grantedAt=1463858563686"
+      ]
+    },
+    "name": {
+      "decision": "D3_name",
+      "kind": "structured_model",
+      "claimedTokens": [
+        "atinesh",
+        "singh"
+      ],
+      "pageTokens": [
+        "atinesh",
+        "singh"
+      ],
+      "score": 1,
+      "reason": "matched [atinesh, singh]"
+    },
+    "final": {
+      "decision": "D5_verdict",
+      "kind": "rules",
+      "verdict": "NEEDS_HUMAN",
+      "rule": "R6 missing-field",
+      "reason": "Certificate and holder found, but the page does not state the course title (course may be retired)."
+    },
+    "status": "NEEDS_HUMAN",
+    "decidedBy": "agent",
+    "history": [
+      {
+        "at": "2026-11-30T10:05:32.155Z",
+        "status": "NEEDS_HUMAN",
+        "by": "agent",
+        "note": "R6 missing-field: Certificate and holder found, but the page does not state the course title (course may be retired).",
+        "ledgerId": "l_mx33r62jyna8q"
+      }
+    ],
+    "timings": {
+      "d1": 0,
+      "fetch": 237,
+      "d2": 1,
+      "d3": 1,
+      "total": 239
+    },
+    "pipelineVersion": "1.0.0"
+  }
+}

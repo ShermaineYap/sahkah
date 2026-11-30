@@ -26,8 +26,8 @@ async function geminiModels(): Promise<string[]> {
       .filter((n: string) => /^gemini-\d+(\.\d+)?-flash(-lite)?$/.test(n));
     const ver = (n: string) => parseFloat(n.split("-")[1]);
     const lite = (n: string) => (n.endsWith("-lite") ? 1 : 0);
-    names.sort((a, b) => lite(a) - lite(b) || ver(b) - ver(a));
-    cachedGemini = names.length ? names.slice(0, 3) : ["gemini-2.5-flash", "gemini-2.5-flash-lite"];
+    names.sort((a, b) => lite(b) - lite(a) || ver(b) - ver(a)); // lite first: faster, less contended
+    cachedGemini = names.length ? [...names.filter((n) => n.endsWith("-lite")).slice(0, 2), ...names.filter((n) => !n.endsWith("-lite")).slice(0, 2)] : ["gemini-2.5-flash", "gemini-2.5-flash-lite"];
   } catch {
     cachedGemini = ["gemini-2.5-flash", "gemini-2.5-flash-lite"];
   }
@@ -70,13 +70,15 @@ export async function llmJson<T>(system: string, user: string, timeoutMs = 15000
     if (p.provider === "gemini") {
       const models = process.env.LLM_MODEL ? [process.env.LLM_MODEL] : await geminiModels();
       const errors: string[] = [];
-      for (const m of models) {
-        try {
-          text = await geminiCall(m, system, user, 7000);
-          p.model = m;
-          break;
-        } catch (e) {
-          errors.push((e as Error).message);
+      // Race the first two candidates; if both fail, try the rest one by one.
+      const attempt = (m: string) => geminiCall(m, system, user, 9000).then((t) => { if (!t) throw new Error(`Gemini ${m} empty`); return { t, m }; });
+      try {
+        const win = await Promise.any(models.slice(0, 2).map(attempt));
+        text = win.t; p.model = win.m;
+      } catch (e) {
+        for (const er of (e as AggregateError).errors ?? [e]) errors.push((er as Error).message);
+        for (const m of models.slice(2)) {
+          try { const r = await attempt(m); text = r.t; p.model = r.m; break; } catch (er) { errors.push((er as Error).message); }
         }
       }
       if (!text) throw new Error(errors.join("; "));

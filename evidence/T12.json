@@ -11,8 +11,8 @@
     }
   },
   "response": {
-    "id": "c_mx33r4o5vtlfe",
-    "createdAt": "2026-11-30T10:05:30.341Z",
+    "id": "c_mx33wqsnan0tr",
+    "createdAt": "2026-11-30T10:09:52.295Z",
     "claim": {
       "name": "Ivan Santos",
       "title": "GIAC Public Cloud Security (GPCS)",
@@ -30,12 +30,12 @@
       "reason": "Credly badge 3724df22-c80d-4bcc-9eca-978d34bf11ee."
     },
     "snapshot": {
-      "fetchedAt": "2026-11-30T10:05:15.337Z",
+      "fetchedAt": "2026-11-30T10:09:42.817Z",
       "finalUrl": "https://www.credly.com/badges/38570bcf-3a83-4503-8d22-3c76b7697c9f",
       "httpStatus": 200,
-      "sha256": "291f644012288663f56a9a5ab76d6b8315f85b75fad9a3be43cea1e6030b8cd6",
+      "sha256": "1a8661a28778e76731f7ea04b2978faba2f557b9f5988be2936b921ef40102b4",
       "bytes": 43678,
-      "ms": 329
+      "ms": 224
     },
     "extraction": {
       "decision": "D2_extract",
@@ -71,7 +71,7 @@
       "kind": "structured_model",
       "same": true,
       "confidence": 0.7,
-      "reason": "LLM unavailable (This operation was aborted); token-overlap score 1."
+      "reason": "LLM unavailable (Gemini gemini-3.8-flash HTTP 503; Gemini gemini-3.7-flash HTTP 429; Gemini gemin); token-overlap score 1."
     },
     "final": {
       "decision": "D5_verdict",
@@ -84,20 +84,20 @@
     "decidedBy": "agent",
     "history": [
       {
-        "at": "2026-11-30T10:05:30.341Z",
+        "at": "2026-11-30T10:09:52.295Z",
         "status": "NEEDS_HUMAN",
         "by": "agent",
         "note": "R9 below-auto-threshold: Probably the same, but not certain enough to act alone (name 1, title confidence 0.7). matched [ivan, santos].",
-        "ledgerId": "l_mx33r4o59jf3n"
+        "ledgerId": "l_mx33wqsn1zz8j"
       }
     ],
     "timings": {
       "d1": 0,
-      "fetch": 329,
+      "fetch": 224,
       "d2": 0,
       "d3": 0,
-      "d4": 15004,
-      "total": 15333
+      "d4": 9478,
+      "total": 9702
     },
     "pipelineVersion": "1.0.0"
   }

@@ -11,8 +11,8 @@
     }
   },
   "response": {
-    "id": "c_mx33qs9n68qgs",
-    "createdAt": "2026-11-30T10:05:14.267Z",
+    "id": "c_mx33wigptq275",
+    "createdAt": "2026-11-30T10:09:41.497Z",
     "claim": {
       "name": "Shermaine Yap Shi Min",
       "title": "IBM Data Analyst",
@@ -37,11 +37,11 @@
     "decidedBy": "agent",
     "history": [
       {
-        "at": "2026-11-30T10:05:14.267Z",
+        "at": "2026-11-30T10:09:41.497Z",
         "status": "COULD_NOT_CHECK",
         "by": "agent",
         "note": "R1 unsafe-or-unsupported-link: Host \"coursera-verify.com\" resembles a supported issuer but is not on the allowlist. Possible fake verification site. Sent to a human; the agent will not fetch it.",
-        "ledgerId": "l_mx33qs9nzm7ue"
+        "ledgerId": "l_mx33wigpdx1pb"
       }
     ],
     "timings": {

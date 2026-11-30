@@ -11,8 +11,8 @@
     }
   },
   "response": {
-    "id": "c_mx33qrx38rydj",
-    "createdAt": "2026-11-30T10:05:13.815Z",
+    "id": "c_mx33wi3nrl9o4",
+    "createdAt": "2026-11-30T10:09:41.027Z",
     "claim": {
       "name": "Shermaine Yap Shi Min",
       "title": "IBM Data Analyst Professional Certificate",
@@ -30,11 +30,11 @@
       "reason": "Coursera course verification link, code Y8E4KW5XHMW8."
     },
     "snapshot": {
-      "fetchedAt": "2026-11-30T10:05:13.450Z",
+      "fetchedAt": "2026-11-30T10:09:26.955Z",
       "finalUrl": "https://www.coursera.org/account/accomplishments/verify/Y8E4KW5XHMW8",
       "httpStatus": 200,
-      "sha256": "8b80d6b8428ac659f69d4a20c65fef4f90cc579a94fdc715b2c6efa495a514f6",
-      "bytes": 436037,
+      "sha256": "ddaf2bbf4ad6a2d556a111f32a0e532141ca0602f14c71d48c2d4dd949da037d",
+      "bytes": 436030,
       "ms": 316
     },
     "extraction": {
@@ -77,24 +77,24 @@
       "kind": "structured_model",
       "same": false,
       "confidence": 0.675,
-      "reason": "LLM unavailable (Gemini HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is c); token-overlap score 0.675."
+      "reason": "LLM unavailable (Gemini gemini-3.8-flash HTTP 429; Gemini gemini-3.7-flash timed out; Gemini gemi); token-overlap score 0.675."
     },
     "final": {
       "decision": "D5_verdict",
       "kind": "rules",
       "verdict": "NEEDS_HUMAN",
       "rule": "R8 title-mismatch",
-      "reason": "Title does not match the issuer's record: LLM unavailable (Gemini HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is c); token-overlap score 0.675."
+      "reason": "Title does not match the issuer's record: LLM unavailable (Gemini gemini-3.8-flash HTTP 429; Gemini gemini-3.7-flash timed out; Gemini gemi); token-overlap score 0.675."
     },
     "status": "NEEDS_HUMAN",
     "decidedBy": "agent",
     "history": [
       {
-        "at": "2026-11-30T10:05:13.815Z",
+        "at": "2026-11-30T10:09:41.027Z",
         "status": "NEEDS_HUMAN",
         "by": "agent",
-        "note": "R8 title-mismatch: Title does not match the issuer's record: LLM unavailable (Gemini HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is c); token-overlap score 0.675.",
-        "ledgerId": "l_mx33qrx3922sq"
+        "note": "R8 title-mismatch: Title does not match the issuer's record: LLM unavailable (Gemini gemini-3.8-flash HTTP 429; Gemini gemini-3.7-flash timed out; Gemini gemi); token-overlap score 0.675.",
+        "ledgerId": "l_mx33wi3ndmev2"
       }
     ],
     "timings": {
@@ -102,8 +102,8 @@
       "fetch": 316,
       "d2": 2,
       "d3": 0,
-      "d4": 362,
-      "total": 680
+      "d4": 14069,
+      "total": 14387
     },
     "pipelineVersion": "1.0.0"
   }

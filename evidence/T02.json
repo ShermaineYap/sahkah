@@ -11,8 +11,8 @@
     }
   },
   "response": {
-    "id": "c_mx33qaui3xdgf",
-    "createdAt": "2026-11-30T10:04:51.690Z",
+    "id": "c_mx33v1wpbtwzb",
+    "createdAt": "2026-11-30T10:08:33.385Z",
     "claim": {
       "name": "Yap Shi Min Shermaine",
       "title": "Databases and SQL for Data Science with Python",
@@ -30,12 +30,12 @@
       "reason": "Coursera course verification link, code W3DPU9HTM76H."
     },
     "snapshot": {
-      "fetchedAt": "2026-11-30T10:04:50.653Z",
+      "fetchedAt": "2026-11-30T10:08:21.671Z",
       "finalUrl": "https://www.coursera.org/account/accomplishments/verify/W3DPU9HTM76H",
       "httpStatus": 200,
-      "sha256": "7b4c5695f907667d54f24afc426c1c1efad35a9dbda0a99e229fdcd41daac47a",
+      "sha256": "5b858489373852eb5dd579a33c58de770e25371f168f0f1f1cc617f4d174add5",
       "bytes": 435913,
-      "ms": 629
+      "ms": 992
     },
     "extraction": {
       "decision": "D2_extract",
@@ -77,7 +77,7 @@
       "kind": "structured_model",
       "same": true,
       "confidence": 0.7,
-      "reason": "LLM unavailable (Gemini HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is c); token-overlap score 1."
+      "reason": "LLM unavailable (Gemini gemini-3.8-flash timed out; Gemini gemini-3.7-flash HTTP 503; Gemini gemi); token-overlap score 1."
     },
     "final": {
       "decision": "D5_verdict",
@@ -90,20 +90,20 @@
     "decidedBy": "agent",
     "history": [
       {
-        "at": "2026-11-30T10:04:51.690Z",
+        "at": "2026-11-30T10:08:33.385Z",
         "status": "NEEDS_HUMAN",
         "by": "agent",
         "note": "R9 below-auto-threshold: Probably the same, but not certain enough to act alone (name 1, title confidence 0.7). matched [yap, shi, min, shermaine].",
-        "ledgerId": "l_mx33qauicl0ad"
+        "ledgerId": "l_mx33v1wpehv7b"
       }
     ],
     "timings": {
       "d1": 0,
-      "fetch": 629,
-      "d2": 2,
-      "d3": 1,
-      "d4": 1032,
-      "total": 1664
+      "fetch": 992,
+      "d2": 3,
+      "d3": 0,
+      "d4": 11710,
+      "total": 12705
     },
     "pipelineVersion": "1.0.0"
   }

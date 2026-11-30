@@ -11,8 +11,8 @@
     }
   },
   "response": {
-    "id": "c_mx33qrapr1map",
-    "createdAt": "2026-11-30T10:05:13.009Z",
+    "id": "c_mx33w6woa54rd",
+    "createdAt": "2026-11-30T10:09:26.520Z",
     "claim": {
       "name": "Shermaine Yap Shi Min",
       "title": "Google Data Analytics Professional Certificate",
@@ -30,12 +30,12 @@
       "code": "WOFYTGYBG9VB"
     },
     "snapshot": {
-      "fetchedAt": "2026-11-30T10:05:11.325Z",
+      "fetchedAt": "2026-11-30T10:09:19.093Z",
       "finalUrl": "https://www.coursera.org/account/accomplishments/professional-cert/WOFYTGYBG9VB?utm_source=link&utm_medium=certificate&utm_content=cert_image&utm_campaign=sharing_cta&utm_product=prof",
       "httpStatus": 200,
-      "sha256": "54ee99708e55d1f3ed99a95f2df2e9a70438304da266f6c4b025827f0a60b268",
+      "sha256": "878e6d5537e6c06ba52bc21a54ceed84f7d400b07c15de00e3d82bc1f82229ed",
       "bytes": 388860,
-      "ms": 1320
+      "ms": 627
     },
     "extraction": {
       "decision": "D2_extract",
@@ -77,33 +77,33 @@
       "kind": "structured_model",
       "same": false,
       "confidence": 0.292,
-      "reason": "LLM unavailable (Gemini HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is c); token-overlap score 0.292."
+      "reason": "LLM unavailable (Gemini gemini-3.8-flash HTTP 503; Gemini gemini-3.7-flash HTTP 503; Gemini gemin); token-overlap score 0.292."
     },
     "final": {
       "decision": "D5_verdict",
       "kind": "rules",
       "verdict": "NEEDS_HUMAN",
       "rule": "R8 title-mismatch",
-      "reason": "Title does not match the issuer's record: LLM unavailable (Gemini HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is c); token-overlap score 0.292."
+      "reason": "Title does not match the issuer's record: LLM unavailable (Gemini gemini-3.8-flash HTTP 503; Gemini gemini-3.7-flash HTTP 503; Gemini gemin); token-overlap score 0.292."
     },
     "status": "NEEDS_HUMAN",
     "decidedBy": "agent",
     "history": [
       {
-        "at": "2026-11-30T10:05:13.009Z",
+        "at": "2026-11-30T10:09:26.520Z",
         "status": "NEEDS_HUMAN",
         "by": "agent",
-        "note": "R8 title-mismatch: Title does not match the issuer's record: LLM unavailable (Gemini HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is c); token-overlap score 0.292.",
-        "ledgerId": "l_mx33qrapivx7v"
+        "note": "R8 title-mismatch: Title does not match the issuer's record: LLM unavailable (Gemini gemini-3.8-flash HTTP 503; Gemini gemini-3.7-flash HTTP 503; Gemini gemin); token-overlap score 0.292.",
+        "ledgerId": "l_mx33w6wo98r9c"
       }
     ],
     "timings": {
-      "d1": 0,
-      "fetch": 1320,
-      "d2": 3,
-      "d3": 0,
-      "d4": 1680,
-      "total": 3003
+      "d1": 1,
+      "fetch": 627,
+      "d2": 11,
+      "d3": 1,
+      "d4": 7414,
+      "total": 8054
     },
     "pipelineVersion": "1.0.0"
   }

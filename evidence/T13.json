@@ -11,8 +11,8 @@
     }
   },
   "response": {
-    "id": "c_mx33r5sn1uppc",
-    "createdAt": "2026-11-30T10:05:31.799Z",
+    "id": "c_mx33wvakarb7u",
+    "createdAt": "2026-11-30T10:09:58.124Z",
     "claim": {
       "name": "Darshil Parmar",
       "title": "AWS Certified Solutions Architect \u2013 Associate",
@@ -30,12 +30,12 @@
       "reason": "Credly badge 57774a7f-8f46-4896-8b85-0d882385dd8a."
     },
     "snapshot": {
-      "fetchedAt": "2026-11-30T10:05:30.612Z",
+      "fetchedAt": "2026-11-30T10:09:52.649Z",
       "finalUrl": "https://www.credly.com/badges/57774a7f-8f46-4896-8b85-0d882385dd8a",
       "httpStatus": 200,
-      "sha256": "7743116f35318f19223781ff4f22257f0ce768b5ea9c44772d27199c808d4b86",
+      "sha256": "687aca0331412997eba4d444e981b96f03cbf8efe755f1cf2f5f4fb693df2e33",
       "bytes": 43895,
-      "ms": 139
+      "ms": 141
     },
     "extraction": {
       "decision": "D2_extract",
@@ -71,7 +71,7 @@
       "kind": "structured_model",
       "same": true,
       "confidence": 0.7,
-      "reason": "LLM unavailable (Gemini HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is c); token-overlap score 1."
+      "reason": "LLM unavailable (Gemini gemini-3.8-flash HTTP 429; Gemini gemini-3.7-flash HTTP 429; Gemini gemin); token-overlap score 1."
     },
     "final": {
       "decision": "D5_verdict",
@@ -84,20 +84,20 @@
     "decidedBy": "agent",
     "history": [
       {
-        "at": "2026-11-30T10:05:31.799Z",
+        "at": "2026-11-30T10:09:58.124Z",
         "status": "NEEDS_HUMAN",
         "by": "agent",
         "note": "R5 expired: The issuer marks this credential as expired.",
-        "ledgerId": "l_mx33r5sntjsdz"
+        "ledgerId": "l_mx33wvak9my4j"
       }
     ],
     "timings": {
-      "d1": 0,
-      "fetch": 139,
+      "d1": 1,
+      "fetch": 141,
       "d2": 0,
-      "d3": 1,
-      "d4": 1186,
-      "total": 1326
+      "d3": 0,
+      "d4": 5475,
+      "total": 5617
     },
     "pipelineVersion": "1.0.0"
   }

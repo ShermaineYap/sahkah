@@ -1,0 +1,110 @@
+{
+  "test": {
+    "id": "T07",
+    "kind": "failure",
+    "what": "Single course link claimed as the whole professional certificate",
+    "expect": "NEEDS_HUMAN",
+    "claim": {
+      "name": "Shermaine Yap Shi Min",
+      "title": "IBM Data Analyst Professional Certificate",
+      "url": "https://www.coursera.org/account/accomplishments/verify/Y8E4KW5XHMW8"
+    }
+  },
+  "response": {
+    "id": "c_mx33qrx38rydj",
+    "createdAt": "2026-11-30T10:05:13.815Z",
+    "claim": {
+      "name": "Shermaine Yap Shi Min",
+      "title": "IBM Data Analyst Professional Certificate",
+      "url": "https://www.coursera.org/account/accomplishments/verify/Y8E4KW5XHMW8"
+    },
+    "inputFlags": [],
+    "route": {
+      "decision": "D1_route",
+      "kind": "rules",
+      "ok": true,
+      "issuer": "coursera",
+      "code": "Y8E4KW5XHMW8",
+      "urlType": "course",
+      "fetchUrl": "https://www.coursera.org/account/accomplishments/verify/Y8E4KW5XHMW8",
+      "reason": "Coursera course verification link, code Y8E4KW5XHMW8."
+    },
+    "snapshot": {
+      "fetchedAt": "2026-11-30T10:05:13.450Z",
+      "finalUrl": "https://www.coursera.org/account/accomplishments/verify/Y8E4KW5XHMW8",
+      "httpStatus": 200,
+      "sha256": "8b80d6b8428ac659f69d4a20c65fef4f90cc579a94fdc715b2c6efa495a514f6",
+      "bytes": 436037,
+      "ms": 316
+    },
+    "extraction": {
+      "decision": "D2_extract",
+      "kind": "rules",
+      "found": true,
+      "holderName": "Shermaine Shi Min Yap",
+      "title": "IBM Data Analyst Capstone Project",
+      "credentialType": "course",
+      "issuedAt": "2026-11-27",
+      "issuerOrg": "Coursera",
+      "reason": "Holder, title and date read from Coursera's own page data.",
+      "evidence": [
+        "signatureTrackProfile: firstName=\"Shermaine\" lastName=\"Yap\"",
+        "vcMembership: certificateCode=\"Y8E4KW5XHMW8\" grantedAt=1795770004860",
+        "course: name=\"IBM Data Analyst Capstone Project\" slug=\"ibm-data-analyst-capstone-project\""
+      ]
+    },
+    "name": {
+      "decision": "D3_name",
+      "kind": "structured_model",
+      "claimedTokens": [
+        "shermaine",
+        "yap",
+        "shi",
+        "min"
+      ],
+      "pageTokens": [
+        "shermaine",
+        "shi",
+        "min",
+        "yap"
+      ],
+      "score": 1,
+      "reason": "matched [shermaine, yap, shi, min]"
+    },
+    "title": {
+      "decision": "D4_title",
+      "typeConflict": false,
+      "kind": "structured_model",
+      "same": false,
+      "confidence": 0.675,
+      "reason": "LLM unavailable (Gemini HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is c); token-overlap score 0.675."
+    },
+    "final": {
+      "decision": "D5_verdict",
+      "kind": "rules",
+      "verdict": "NEEDS_HUMAN",
+      "rule": "R8 title-mismatch",
+      "reason": "Title does not match the issuer's record: LLM unavailable (Gemini HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is c); token-overlap score 0.675."
+    },
+    "status": "NEEDS_HUMAN",
+    "decidedBy": "agent",
+    "history": [
+      {
+        "at": "2026-11-30T10:05:13.815Z",
+        "status": "NEEDS_HUMAN",
+        "by": "agent",
+        "note": "R8 title-mismatch: Title does not match the issuer's record: LLM unavailable (Gemini HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is c); token-overlap score 0.675.",
+        "ledgerId": "l_mx33qrx3922sq"
+      }
+    ],
+    "timings": {
+      "d1": 0,
+      "fetch": 316,
+      "d2": 2,
+      "d3": 0,
+      "d4": 362,
+      "total": 680
+    },
+    "pipelineVersion": "1.0.0"
+  }
+}
