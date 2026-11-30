@@ -59,7 +59,19 @@ export async function runAgent(claim: Claim, opts: { id?: string } = {}): Promis
       snapshot = r.snapshot;
       timings.fetch = t() - t1;
       const t2 = t();
-      extraction = extract(route.issuer!, r.html, route.code!, route.urlType!);
+      let code = route.code, urlType = route.urlType;
+      if (!code) {
+        // Share link: the issuer's redirect tells us which certificate it is.
+        const resolved = routeUrl(r.snapshot.finalUrl.split("?")[0]);
+        if (resolved.ok && resolved.code) {
+          code = resolved.code;
+          urlType = resolved.urlType;
+          route.code = code;
+          route.urlType = urlType;
+          route.reason += ` Resolved to ${resolved.reason}`;
+        }
+      }
+      extraction = extract(route.issuer!, r.html, code ?? "", urlType!);
       if (!extraction.found) extraction = await llmExtractFallback(r.html, extraction);
       timings.d2 = t() - t2;
     } catch (e) {

@@ -66,6 +66,17 @@ export function routeUrl(raw: string): RouteDecision {
         };
       }
     }
+    const share = p.match(/^\/share\/([0-9a-f]{16,64})$/i);
+    if (share) {
+      return {
+        ...base,
+        ok: true,
+        issuer,
+        urlType: "unknown",
+        fetchUrl: `https://www.coursera.org/share/${share[1].toLowerCase()}`,
+        reason: "Coursera share link; certificate code is resolved from Coursera's own redirect (re-checked against the allowlist).",
+      };
+    }
     return { ...base, ok: false, flag: "bad_url", issuer, reason: "Coursera link, but not a certificate verification link." };
   }
 

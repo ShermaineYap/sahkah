@@ -32,3 +32,11 @@ describe("D1 route (rules)", () => {
     expect(inputFlags("Nur Aisyah binti Ahmad", "IBM Data Analyst")).toEqual([]);
   });
 });
+
+describe("D1 share links", () => {
+  it("accepts Coursera share links and resolves later", () => {
+    const r = routeUrl("https://coursera.org/share/7fd3de250660ea17a02ccc578b43e454");
+    expect(r.ok).toBe(true);
+    expect(r.code).toBeUndefined();
+  });
+});
