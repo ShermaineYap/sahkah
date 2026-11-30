@@ -5,7 +5,7 @@
 
 export function llmProvider(): { provider: "gemini" | "openai" | "anthropic"; model: string } | null {
   const m = process.env.LLM_MODEL;
-  if (process.env.GEMINI_API_KEY) return { provider: "gemini", model: m || "gemini-2.5-flash" };
+  if (process.env.GEMINI_API_KEY) return { provider: "gemini", model: m || "auto (newest Flash-Lite pair raced, Flash fallback)" };
   if (process.env.OPENAI_API_KEY) return { provider: "openai", model: m || "gpt-4.1-mini" };
   if (process.env.ANTHROPIC_API_KEY) return { provider: "anthropic", model: m || "claude-haiku-4-5" };
   return null;
