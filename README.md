@@ -7,7 +7,7 @@ verification page** (Coursera or Credly), compares it with the claim, and **appr
 Everything uncertain goes to a human reviewer with the evidence attached. The agent **has no reject action**,
 every decision is written to an append-only ledger, and any verdict can be undone.
 
-- **Live:** _LIVE_URL_
+- **Live:** https://sahkah.vercel.app (reviewer passcode for judges: `sahkah-judge-2026`)
 - **Track:** Learning & Proof
 - **Stack:** Next.js 15 / TypeScript on Vercel, Upstash Redis, Gemini (one step only), Vitest
 
@@ -61,9 +61,9 @@ cost a real applicant an opportunity. So it acts alone only in one direction: co
 
 ## Testing evidence
 
-- **Unit tests:** `npm test` — 21 tests over D1, D2, D3 and D5, including look-alike domains, Malaysian name
+- **Unit tests:** `npm test` — 24 tests over D1, D2, D3 and D5, including look-alike domains, Malaysian name
   forms, expired badges, "agent never rejects", and instruction-injection input.
-- **Live test cases:** see [`TESTING.md`](TESTING.md) — 12+ cases run against the deployed site, including
+- **Live test cases:** see [`TESTING.md`](TESTING.md) — 18 cases run against the deployed site (18/18 pass), including
   failure-oriented ones and a recorded incorrect decision with its recovery.
 
 ## Limitations (honest)
@@ -100,6 +100,27 @@ npm run dev
 4. **Fail closed.** Unknown issuer, unreachable page, missing field, odd input → a human, never a guess.
 
 See [`TESTING.md`](TESTING.md) for what broke during testing and what changed because of it.
+
+### Build trail: dead ends and turns
+
+| When | What happened | Decision |
+|---|---|---|
+| Feasibility | Credly's `/badges/<id>.json` endpoint returned HTTP 500 for every badge | Read the badge page's own summary line instead; fails closed if it changes |
+| Feasibility | Coursera `/certificate/` image links render client-side with no data | Normalise every Coursera link form to its `/verify/` page, which embeds the data |
+| Feasibility | Planned an Apify scraper as fallback | Not needed: issuer pages are readable directly. Dropped to keep the trust boundary small |
+| Build | TypeScript 7 broke Next.js path resolution | Pinned TypeScript 5 |
+| Build | People paste `coursera.org/share/…` links, not verify links | D1 accepts share links; the code is taken from Coursera's own redirect, re-checked hop by hop |
+| Deploy | Vercel's bot checkpoint blocks scripted HTTP clients | Live tests run through a real headless browser |
+| Live run 1–2 | Gemini's newest Flash model: HTTP 503 / timeouts | Agent escalated safely; then D4 races two Flash-Lite models with Flash as fallback |
+| Probe run | Wrongly auto-verified "Shi Ming" for "Shi Min" | Reviewer undo, rule fix (pipeline 1.1.0), live re-check, regression tests |
+
+Commit history: every step above is a separate commit.
+
+### Who pilots it next
+
+**Shermaine Yap Shi Min** (the builder) will pilot SahKah next in a graduate-hiring / HR screening workflow at
+her next workplace, starting with Coursera and Credly links on incoming CVs, with a human reviewer approving
+every escalation. Success measure: reviewer minutes per CV and the number of agent verdicts reviewers undo.
 
 ## Team
 
