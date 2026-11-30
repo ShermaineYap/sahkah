@@ -11,6 +11,27 @@ export function llmProvider(): { provider: "gemini" | "openai" | "anthropic"; mo
   return null;
 }
 
+let cachedGemini: string | null = null;
+/** Pick the newest stable "flash" model the key can use, so a retired default never breaks the app. */
+async function geminiModel(): Promise<string> {
+  if (cachedGemini) return cachedGemini;
+  try {
+    const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200", {
+      headers: { "x-goog-api-key": process.env.GEMINI_API_KEY! },
+    });
+    const j = await r.json();
+    const names: string[] = (j.models || [])
+      .filter((m: { supportedGenerationMethods?: string[] }) => m.supportedGenerationMethods?.includes("generateContent"))
+      .map((m: { name: string }) => m.name.replace(/^models\//, ""))
+      .filter((n: string) => /^gemini-\d+(\.\d+)?-flash$/.test(n)); // stable, non-lite, non-preview
+    names.sort((a, b) => parseFloat(b.split("-")[1]) - parseFloat(a.split("-")[1]));
+    cachedGemini = names[0] || "gemini-2.5-flash";
+  } catch {
+    cachedGemini = "gemini-2.5-flash";
+  }
+  return cachedGemini;
+}
+
 export async function llmJson<T>(system: string, user: string, timeoutMs = 15000): Promise<{ data: T; model: string } | null> {
   const p = llmProvider();
   if (!p) return null;
@@ -19,6 +40,7 @@ export async function llmJson<T>(system: string, user: string, timeoutMs = 15000
   try {
     let text = "";
     if (p.provider === "gemini") {
+      if (!process.env.LLM_MODEL) p.model = await geminiModel();
       const r = await fetch(
         `https://generativelanguage.googleapis.com/v1beta/models/${p.model}:generateContent`,
         {
